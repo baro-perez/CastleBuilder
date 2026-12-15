@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Map configuration. Put the provided map image at assets/img/map.png
+     and set width/height to its pixel size. If the image is missing,
+     a placeholder checkerboard of this size is generated. -->
+<map width="2048" height="1536" url="img/map.png" />
