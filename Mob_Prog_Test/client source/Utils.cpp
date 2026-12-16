@@ -17,6 +17,7 @@ SDL_Color Utils::Hex2SdlColor(std::string input)
 		color.r = (value >> 16) & 0xff;
 		color.g = (value >> 8) & 0xff;
 		color.b = (value >> 0) & 0xff;
+		color.a = 0xff;
 		return color;
 	}
 	else if (str.size() == 8)

@@ -9,7 +9,7 @@ Map::Map(Renderer& renderer, const MapConfig& cfg, const std::string& assetsDir)
 	camera.SetZoomIndex(cfg.camera.initialZoomLevel);
 }
 
-void Map::Update(const Input& input, SDL_Point viewSize)
+void Map::Update(const Input& input, SDL_Point viewSize, bool inputBlocked)
 {
 	camera.SetViewSize((float)viewSize.x, (float)viewSize.y);
 

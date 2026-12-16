@@ -1,10 +1,10 @@
 #include <SDL.h>
 #include <SDL_image.h>
+#include <SDL_ttf.h>
 #include <cstdio>
 #include <exception>
 #include "GameInfrastructure/GameRunner.h"
 #include "GameInfrastructure/Renderer.h"
-#include "GameInfrastructure/IGame.h"
 #include "CastleBuilderGame.h"
 
 std::unique_ptr<GameRunner> CreateGameRunner();
@@ -21,16 +21,21 @@ int main(int, char**)
 
 	if ((initMask & IMG_INIT_JPG) == 0)
 	{
-		std::fprintf(stderr, "SDL_Init failed: %s\n",
+		std::fprintf(stderr, "IMG_Init failed: %s\n",
 			("SDL_image could not initialize JPEG support: " +
 			std::string(IMG_GetError())).c_str());
 	}
 
 	if ((initMask & IMG_INIT_PNG) == 0)
 	{
-		std::fprintf(stderr, "SDL_Init failed: %s\n",
+		std::fprintf(stderr, "IMG_Init failed: %s\n",
 			("SDL_image could not initialize PNG support: " +
 			std::string(IMG_GetError())).c_str());
+	}
+	if (TTF_Init() != 0)
+	{
+		std::fprintf(stderr, "TTF_Init failed: %s\n", TTF_GetError());
+		return 1;
 	}
 
 	int result = 0;
@@ -45,11 +50,12 @@ int main(int, char**)
 	}
 
 	IMG_Quit();
+	TTF_Quit();
 	SDL_Quit();
 	return result;
 }
 
-static std::unique_ptr<GameRunner> CreateGameRunner()
+std::unique_ptr<GameRunner> CreateGameRunner()
 {
 	// Get assets dir
 	char* baseDir = SDL_GetBasePath();
@@ -61,8 +67,8 @@ static std::unique_ptr<GameRunner> CreateGameRunner()
 	auto zoomFactor = cfg.camera.zoomLevels[cfg.camera.initialZoomLevel];
 	auto gameRunner = std::make_unique<GameRunner>(
 		Renderer("CastleBuilder", 
-			cfg.width * zoomFactor,
-			cfg.height * zoomFactor)
+			(int)std::floor(cfg.width * zoomFactor),
+			(int)std::floor(cfg.height * zoomFactor))
 		);
 	gameRunner->SetGame(std::make_unique<CastleBuilderGame>(
 		gameRunner->GetRenderer(),

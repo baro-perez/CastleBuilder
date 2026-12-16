@@ -2,7 +2,7 @@
 #include "GameInfrastructure/Camera.h"
 #include "GameInfrastructure/Renderer.h"
 #include "GameInfrastructure/Input.h"
-#include "Config/MapConfig.h"
+#include <Config/MapConfig.h>
 #include "Grid.h"
 
 class Map
@@ -10,7 +10,7 @@ class Map
 public:
 	Map(Renderer& renderer, const MapConfig& cfg, const std::string& assetsDir);
 
-	void Update(const Input& input, SDL_Point viewSize);
+	void Update(const Input& input, SDL_Point viewSize, bool inputBlocked);
 	void Draw(Renderer& renderer);
 
 	inline Camera& GetCamera() { return camera; }

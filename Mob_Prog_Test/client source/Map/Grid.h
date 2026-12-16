@@ -1,8 +1,8 @@
 #pragma once
 #include <SDL.h>
-#include "Config/MapConfig.h"
-#include "../GameInfrastructure/Camera.h"
-#include "../GameInfrastructure/Renderer.h"
+#include <Config/MapConfig.h>
+#include <GameInfrastructure/Camera.h>
+#include <GameInfrastructure/Renderer.h>
 
 // Diamond (2:1) isometric grid laid over the map, centred on it.
 // Tile (gx, gy) is identified by its TOP corner; grid x runs down-right,

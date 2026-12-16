@@ -1,5 +1,6 @@
 #include "GameInfrastructure/IGame.h"
 #include "Map/Map.h"
+#include "Hud/Hud.h"
 
 class CastleBuilderGame : public IGame
 {
@@ -15,4 +16,8 @@ private:
 	std::string assetsDir;
 
 	std::unique_ptr<Map> map;
+	std::unique_ptr<Hud> hud;
+
+	UserProfile userProfile;
+	GameState gameState;
 };

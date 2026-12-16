@@ -18,6 +18,7 @@ endforeach()
 # ---- Dependencies (installed by vcpkg, see vcpkg.json) ----------------------
 find_package(SDL2 CONFIG REQUIRED)
 find_package(SDL2_image CONFIG REQUIRED)
+find_package(SDL2_ttf CONFIG REQUIRED)
 find_package(pugixml CONFIG REQUIRED)
 
 # ---- Sources: every .cpp/.h inside "client source" is picked up automatically
@@ -37,6 +38,7 @@ target_link_libraries(CastleBuilder PRIVATE
     $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
     $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
     $<IF:$<TARGET_EXISTS:SDL2_image::SDL2_image>,SDL2_image::SDL2_image,SDL2_image::SDL2_image-static>
+    $<IF:$<TARGET_EXISTS:SDL2_ttf::SDL2_ttf>,SDL2_ttf::SDL2_ttf,SDL2_ttf::SDL2_ttf-static>
     pugixml::pugixml)
 
 if (MSVC)
