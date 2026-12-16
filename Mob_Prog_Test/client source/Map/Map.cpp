@@ -1,11 +1,12 @@
 #include "Map.h"
-#include <cstdio>
 
-Map::Map(Renderer* renderer, const MapConfig& cfg, const std::string& assetsDir) : cfg(cfg)
+Map::Map(Renderer& renderer, const MapConfig& cfg, const std::string& assetsDir) : 
+	cfg(cfg), camera(cfg.camera.zoomLevels), grid(cfg)
 {
-	texture = renderer->LoadTextureOrPlaceholder(assetsDir + cfg.url,
-		cfg.width, cfg.height);
+	texture = renderer.LoadTextureOrPlaceholder(
+		assetsDir + cfg.url, cfg.width, cfg.height);
 	camera.SetWorldSize((float)cfg.width, (float)cfg.height);
+	camera.SetZoomIndex(cfg.camera.initialZoomLevel);
 }
 
 void Map::Update(const Input& input, SDL_Point viewSize)
@@ -22,15 +23,35 @@ void Map::Update(const Input& input, SDL_Point viewSize)
 
 	// Zoom: mouse wheel or +/- keys.
 	if (input.Wheel() > 0 || input.KeyPressed(SDL_SCANCODE_EQUALS) || input.KeyPressed(SDL_SCANCODE_KP_PLUS))
+	{
 		camera.ZoomIn();
+	}
+
 	if (input.Wheel() < 0 || input.KeyPressed(SDL_SCANCODE_MINUS) || input.KeyPressed(SDL_SCANCODE_KP_MINUS))
+	{
 		camera.ZoomOut();
+	}
+
+	SDL_FPoint world = camera.ScreenToWorld(input.MousePos());
+
+	// Grid overlay
+	if (input.KeyPressed(SDL_SCANCODE_G))
+	{
+		showGridLines = !showGridLines;
+	}
+
+	hasGridHover = grid.WorldToGrid(world, gridHoverX, gridHoverY);
 }
 
-void Map::Draw(Renderer* renderer)
+void Map::Draw(Renderer& renderer)
 {
+	// Draw BG
 	SDL_FPoint tl = camera.WorldToScreen({ 0.0f, 0.0f });
-	float z = camera.Zoom();
+	float z = camera.GetZoomFactor();
 	SDL_FRect dst{ tl.x, tl.y, cfg.width * z, cfg.height * z };
-	renderer->DrawTexture(texture.get(), dst);
+	renderer.DrawTexture(texture.get(), dst);
+
+	// Draw grid
+	grid.Draw(renderer, camera, showGridLines, hasGridHover, gridHoverX, gridHoverY,
+		cfg.grid.fillColor, cfg.grid.linesColor);
 }

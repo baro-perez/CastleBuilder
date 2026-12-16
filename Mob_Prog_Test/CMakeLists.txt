@@ -22,8 +22,7 @@ find_package(pugixml CONFIG REQUIRED)
 
 # ---- Sources: every .cpp/.h inside "client source" is picked up automatically
 file(GLOB_RECURSE CLIENT_SOURCES CONFIGURE_DEPENDS
-    "${CLIENT_SOURCE_DIR}/*.cpp"
-    "${CLIENT_SOURCE_DIR}/*.h")
+    "${CLIENT_SOURCE_DIR}/*.cpp")
 	
 # Debug: show all discovered source files
 message(STATUS "CastleBuilder source files:")
@@ -45,11 +44,17 @@ if (MSVC)
 endif()
 
 # ---- Copy assets next to the executable ----------------------
-add_custom_command(TARGET CastleBuilder POST_BUILD
+
+add_custom_target(CopyAssets ALL
     COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/img"
-            "$<TARGET_FILE_DIR:CastleBuilder>/img")
-add_custom_command(TARGET CastleBuilder POST_BUILD
+            "$<TARGET_FILE_DIR:CastleBuilder>/img"
+
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_CURRENT_SOURCE_DIR}/data"
-            "$<TARGET_FILE_DIR:CastleBuilder>/data")
+            "${CMAKE_CURRENT_SOURCE_DIR}/config"
+            "$<TARGET_FILE_DIR:CastleBuilder>/config"
+
+    COMMENT "Copying config files..."
+)
+
+add_dependencies(CastleBuilder CopyAssets)

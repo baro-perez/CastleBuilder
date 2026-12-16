@@ -14,18 +14,18 @@ Renderer::Renderer(const char* title, int width, int height)
 	}
 
 	//Create renderer
-	renderer = SDL_CreateRenderer(window, -1,
+	sdlRenderer = SDL_CreateRenderer(window, -1,
 		SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
-	if (!renderer)
+	if (!sdlRenderer)
 	{
-		renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);
+		sdlRenderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);
 	}
-	if (!renderer)
+	if (!sdlRenderer)
 	{
 		throw std::runtime_error(SDL_GetError());
 	}
 
-	if (SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND) != 0)
+	if (SDL_SetRenderDrawBlendMode(sdlRenderer, SDL_BLENDMODE_BLEND) != 0)
 	{
 		auto err = SDL_GetError();
 		throw std::runtime_error(err);
@@ -34,9 +34,9 @@ Renderer::Renderer(const char* title, int width, int height)
 
 Renderer::~Renderer()
 {
-	if (renderer)
+	if (sdlRenderer)
 	{
-		SDL_DestroyRenderer(renderer);
+		SDL_DestroyRenderer(sdlRenderer);
 	}
 	if (window)
 	{
@@ -46,30 +46,30 @@ Renderer::~Renderer()
 
 void Renderer::BeginFrame()
 {
-	SDL_SetRenderDrawColor(renderer, 0x20, 0x20, 0x30, 0xFF);
-	SDL_RenderClear(renderer);
+	SDL_SetRenderDrawColor(sdlRenderer, 0x20, 0x20, 0x30, 0xFF);
+	SDL_RenderClear(sdlRenderer);
 }
 
 void Renderer::EndFrame()
 {
-	SDL_RenderPresent(renderer);
+	SDL_RenderPresent(sdlRenderer);
 }
 
 TexturePtr Renderer::LoadTexture(const std::string& path)
 {
-	return TexturePtr(IMG_LoadTexture(renderer, path.c_str()));
+	return TexturePtr(IMG_LoadTexture(sdlRenderer, path.c_str()));
 }
 
 TexturePtr Renderer::CreatePlaceholderTexture(int w, int h)
 {
-	SDL_Texture* tex = SDL_CreateTexture(renderer,
+	SDL_Texture* tex = SDL_CreateTexture(sdlRenderer,
 		SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, w, h);
 	if (!tex)
 	{
 		return nullptr;
 	}
 
-	SDL_SetRenderTarget(renderer, tex);
+	SDL_SetRenderTarget(sdlRenderer, tex);
 
 	// Create checkerboard
 	constexpr int kCell = 64;
@@ -78,31 +78,31 @@ TexturePtr Renderer::CreatePlaceholderTexture(int w, int h)
 		for (int x = 0; x < w; x += kCell)
 		{
 			bool a = ((x / kCell) + (y / kCell)) % 2 == 0;
-			SDL_SetRenderDrawColor(renderer, a ? 140 : 120, a ? 190 : 170, 90, 255);
+			SDL_SetRenderDrawColor(sdlRenderer, a ? 140 : 120, a ? 190 : 170, 90, 255);
 			SDL_Rect r{ x, y, kCell, kCell };
-			SDL_RenderFillRect(renderer, &r);
+			SDL_RenderFillRect(sdlRenderer, &r);
 		}
 	}
 
-	SDL_SetRenderTarget(renderer, nullptr);
+	SDL_SetRenderTarget(sdlRenderer, nullptr);
 	return TexturePtr(tex);
 }
 
 void Renderer::DrawTexture(SDL_Texture* tex, const SDL_FRect& dst)
 {
-	SDL_RenderCopyF(renderer, tex, nullptr, &dst);
+	SDL_RenderCopyF(sdlRenderer, tex, nullptr, &dst);
 }
 
 void Renderer::FillRect(const SDL_FRect& r, SDL_Color c)
 {
-	SDL_SetRenderDrawColor(renderer, c.r, c.g, c.b, c.a);
-	SDL_RenderFillRectF(renderer, &r);
+	SDL_SetRenderDrawColor(sdlRenderer, c.r, c.g, c.b, c.a);
+	SDL_RenderFillRectF(sdlRenderer, &r);
 }
 
 SDL_Point Renderer::OutputSize() const
 {
 	SDL_Point p{ 0, 0 };
-	SDL_GetRendererOutputSize(renderer, &p.x, &p.y);
+	SDL_GetRendererOutputSize(sdlRenderer, &p.x, &p.y);
 	return p;
 }
 
@@ -117,5 +117,25 @@ TexturePtr Renderer::LoadTextureOrPlaceholder(
 		std::printf("Image at '%s' not found, using placeholder.\n", path.c_str());
 		texture = CreatePlaceholderTexture(w, h);
 	}
-	return TexturePtr(IMG_LoadTexture(renderer, path.c_str()));
+	return TexturePtr(IMG_LoadTexture(sdlRenderer, path.c_str()));
+}
+
+void Renderer::DrawLine(SDL_FPoint a, SDL_FPoint b, SDL_Color c)
+{
+	SDL_SetRenderDrawColor(sdlRenderer, c.r, c.g, c.b, c.a);
+	SDL_RenderDrawLineF(sdlRenderer, a.x, a.y, b.x, b.y);
+}
+
+void Renderer::FillQuad(const SDL_FPoint p[4], SDL_Color c)
+{
+	SDL_Vertex v[4];
+	for (int i = 0; i < 4; ++i)
+	{
+		v[i].position = p[i];
+		v[i].color = c;
+		v[i].tex_coord = { 0, 0 };
+	}
+	// two triangles
+	const int idx[6] = { 0, 1, 2, 0, 2, 3 };
+	SDL_RenderGeometry(sdlRenderer, nullptr, v, 4, idx, 6);
 }

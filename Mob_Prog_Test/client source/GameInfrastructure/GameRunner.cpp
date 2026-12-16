@@ -2,14 +2,8 @@
 #include <SDL_keycode.h>
 #include <utility>
 
-GameRunner::GameRunner(
-	IGame* game,
-	Renderer* renderer, 
-	Input* input)
-	: 
-	renderer(renderer),
-	input(input),
-	game(game)
+GameRunner::GameRunner(Renderer&& renderer) : 
+	renderer(std::move(renderer))
 {
 }
 
@@ -17,7 +11,7 @@ int GameRunner::Run()
 {
 	while (running)
 	{
-		input->BeginFrame();
+		input.BeginFrame();
 		SDL_Event e;
 		while (SDL_PollEvent(&e))
 		{
@@ -29,13 +23,13 @@ int GameRunner::Run()
 			{
 				running = false;
 			}
-			input->HandleEvent(e);
+			input.HandleEvent(e);
 		}
 
 		game->Update();
-		renderer->BeginFrame();
+		renderer.BeginFrame();
 		game->Render();
-		renderer->EndFrame();
+		renderer.EndFrame();
 	}
 	return 0;
 }

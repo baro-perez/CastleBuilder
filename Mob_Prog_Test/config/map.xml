@@ -2,4 +2,16 @@
 <!-- Map configuration. Put the provided map image at assets/img/map.png
      and set width/height to its pixel size. If the image is missing,
      a placeholder checkerboard of this size is generated. -->
-<map width="2048" height="1536" url="img/map.png" />
+<map width="2000" height="1404" url="img/Map1.jpg">
+	<camera zoom_levels="0.5,0.8,1.5" initial_zoom_level="0" />
+	<grid 
+		grid_width="12"
+		grid_height="12"
+		offset_x="0"
+		offset_y="25"
+		tile_width="128"
+		tile_height="64"
+		color_lines="#F0F0C0"
+		color_fill="#10F0F030"
+		/>
+</map>

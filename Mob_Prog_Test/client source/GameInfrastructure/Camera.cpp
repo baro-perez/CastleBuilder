@@ -1,47 +1,56 @@
 #include "Camera.h"
 #include <algorithm>
 
-void Camera::SetWorldSize(float w, float h) { worldW_ = w; worldH_ = h; Clamp(); }
+Camera::Camera(std::vector<float> zoomFactors) :
+	zoomFactors(zoomFactors)
+{
+}
 
-void Camera::SetViewSize(float w, float h) { viewW_ = w; viewH_ = h; Clamp(); }
+void Camera::SetWorldSize(float w, float h) { worldW = w; worldH = h; Clamp(); }
+
+void Camera::SetViewSize(float w, float h) { viewW = w; viewH = h; Clamp(); }
 
 void Camera::Pan(float dx, float dy)
 {
-	x_ -= dx / Zoom();
-	y_ -= dy / Zoom();
+	x -= dx / GetZoomFactor();
+	y -= dy / GetZoomFactor();
 	Clamp();
 }
 
-void Camera::ZoomIn() { SetZoomIndex(zoomIdx_ + 1); }
-void Camera::ZoomOut() { SetZoomIndex(zoomIdx_ - 1); }
+void Camera::ZoomIn() { SetZoomIndex(zoomIdx + 1); }
+void Camera::ZoomOut() { SetZoomIndex(zoomIdx - 1); }
 
 void Camera::SetZoomIndex(int idx)
 {
-	idx = std::clamp(idx, 0, 2);
-	if (idx == zoomIdx_) return;
+	idx = std::clamp(idx, 0, (int)zoomFactors.size() - 1);
+	if (idx == zoomIdx)
+	{
+		return;
+	}
+
 	// Keep whatever is at the centre of the view at the centre.
-	SDL_FPoint centre = ScreenToWorld({ viewW_ * 0.5f, viewH_ * 0.5f });
-	zoomIdx_ = idx;
-	x_ = centre.x - viewW_ / (2.0f * Zoom());
-	y_ = centre.y - viewH_ / (2.0f * Zoom());
+	SDL_FPoint centre = ScreenToWorld({ viewW * 0.5f, viewH * 0.5f });
+	zoomIdx = idx;
+	x = centre.x - viewW / (2.0f * GetZoomFactor());
+	y = centre.y - viewH / (2.0f * GetZoomFactor());
 	Clamp();
 }
 
 SDL_FPoint Camera::WorldToScreen(SDL_FPoint p) const
 {
-	return { (p.x - x_) * Zoom(), (p.y - y_) * Zoom() };
+	return { (p.x - x) * GetZoomFactor(), (p.y - y) * GetZoomFactor() };
 }
 
 SDL_FPoint Camera::ScreenToWorld(SDL_FPoint p) const
 {
-	return { p.x / Zoom() + x_, p.y / Zoom() + y_ };
+	return { p.x / GetZoomFactor() + x, p.y / GetZoomFactor() + y };
 }
 
 void Camera::Clamp()
 {
-	const float visW = viewW_ / Zoom();
-	const float visH = viewH_ / Zoom();
+	const float visW = viewW / GetZoomFactor();
+	const float visH = viewH / GetZoomFactor();
 	// If the map is smaller than the view on an axis, centre it; otherwise stay in bounds.
-	x_ = (worldW_ <= visW) ? (worldW_ - visW) * 0.5f : std::clamp(x_, 0.0f, worldW_ - visW);
-	y_ = (worldH_ <= visH) ? (worldH_ - visH) * 0.5f : std::clamp(y_, 0.0f, worldH_ - visH);
+	x = (worldW <= visW) ? (worldW - visW) * 0.5f : std::clamp(x, 0.0f, worldW - visW);
+	y = (worldH <= visH) ? (worldH - visH) * 0.5f : std::clamp(y, 0.0f, worldH - visH);
 }

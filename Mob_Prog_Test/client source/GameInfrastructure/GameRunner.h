@@ -6,15 +6,19 @@
 class GameRunner
 {
 public:
-	GameRunner(
-		IGame* game,
-		Renderer* renderer,
-		Input* input);
+	GameRunner(Renderer&& renderer);
 	int Run();
 
+	inline Input& GetInput() { return input; }
+	inline Renderer& GetRenderer() { return renderer; }
+	inline const void SetGame(std::unique_ptr<IGame>&& g)
+	{
+		game = std::move(g);
+	}
+
 private:
-	Renderer* renderer;
-	Input* input;
+	Renderer renderer;
+	Input input;
 	bool running = true;
-	IGame* game;
+	std::unique_ptr<IGame> game;
 };
