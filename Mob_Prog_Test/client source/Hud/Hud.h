@@ -5,7 +5,6 @@
 #include <GameInfrastructure/Renderer.h>
 #include <UI/Widget.h>
 #include <UI/UiAssetsManager.h>
-#include <Core/GameState.h>
 #include <Core/UserProfile.h>
 
 class Hud
@@ -16,10 +15,10 @@ public:
 	std::function<void()> onShop;
 
 	Hud(Renderer& renderer, const std::string& assetsDir,
-		const UserProfile& userProfile, const GameState& gameState);
+		const UserProfile& userProfile);
 
 	// Returns true when the UI blocks the mouse input
-	bool Update(const Input& input, SDL_Point windowSize);
+	bool Update(float dTime, const Input& input, SDL_Point windowSize);
 	void Draw(Renderer& renderer);
 
 	inline UiAssetsManager& GetAssetsManager() { return assetsManager; }
@@ -34,7 +33,6 @@ private:
 	void BuildCornerHud();
 
 	const UserProfile& userProfile;
-	const GameState& gameState;
 
 	UiAssetsManager assetsManager;
 

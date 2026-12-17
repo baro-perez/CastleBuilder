@@ -4,18 +4,18 @@
 #include "HudConsts.h"
 #include <UI/Label.h>
 
-CoinsWidget::CoinsWidget(const GameState& gameState, UiAssetsManager& assetsManager)
-	: gameState(gameState)
+CoinsWidget::CoinsWidget(const UserProfile& userProfile, UiAssetsManager& assetsManager)
+	: userProfile(userProfile)
 {
 	Build(assetsManager);
 }
 
-bool CoinsWidget::Update(const Input& input)
+bool CoinsWidget::Update(float dTime, const Input& input)
 {
-	bool result = Panel::Update(input);
+	bool result = Panel::Update(dTime, input);
 	if (label)
 	{
-		label->SetText(std::to_string(gameState.GetCoins()));
+		label->SetText(std::to_string(userProfile.GetCoins()));
 	}
 	return result;
 }
@@ -36,8 +36,8 @@ void CoinsWidget::Build(UiAssetsManager& assetsManager)
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
 		"999");
 	label->color = HudColors::HudText;
-	label->hAlign = HAlign::Center;
-	label->vAlign = VAlign::Top;
-	label->offsetBegin = { 0, iconSize };
+	label->hAlign = HAlign::Left;
+	label->vAlign = VAlign::Center;
+	label->offsetBegin = { iconSize, 0 };
 	label->offsetEnd = { 0, 0 };
 }

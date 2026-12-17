@@ -17,7 +17,7 @@ Map::Map(Renderer& renderer, const MapConfig& cfg, const std::string& assetsDir)
 		cfg.height * 0.5f + cfg.grid.offsetY);
 }
 
-void Map::Update(const Input& input, SDL_Point viewSize, bool inputBlocked)
+void Map::Update(float dTime, const Input& input, SDL_Point viewSize, bool inputBlocked)
 {
 	camera.SetViewSize((float)viewSize.x, (float)viewSize.y);
 

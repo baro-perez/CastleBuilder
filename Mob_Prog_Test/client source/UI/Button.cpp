@@ -1,6 +1,6 @@
 #include "Button.h"
 
-bool Button::Update(const Input& input)
+bool Button::Update(float dTime, const Input& input)
 {
 	if (!visible)
 	{
@@ -11,7 +11,7 @@ bool Button::Update(const Input& input)
 	bool childrenBlocked = false;
 	for (auto& child : children)
 	{
-		childrenBlocked |= child->Update(input);
+		childrenBlocked |= child->Update(dTime, input);
 	}
 
 	if (childrenBlocked)

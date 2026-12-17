@@ -3,8 +3,8 @@
 #include <Utils.h>
 #include "HudConsts.h"
 
-ExpMeter::ExpMeter(const GameState& gameState, UiAssetsManager& assetsManager)
-	: gameState(gameState)
+ExpMeter::ExpMeter(const UserProfile& userProfile, UiAssetsManager& assetsManager)
+	: userProfile(userProfile)
 {
 	Build(assetsManager);
 }
@@ -20,12 +20,12 @@ void ExpMeter::Build(UiAssetsManager& assetsManager)
 	progressBar->expandHeight = true;
 }
 
-bool ExpMeter::Update(const Input& input)
+bool ExpMeter::Update(float dTime, const Input& input)
 {
-	bool result = Panel::Update(input);
+	bool result = Panel::Update(dTime, input);
 	if (progressBar)
 	{
-		int exp = gameState.GetExp();
+		int exp = userProfile.GetExp();
 		progressBar->SetValue(exp / (float)GameConstants::MaxExp);
 	}
 

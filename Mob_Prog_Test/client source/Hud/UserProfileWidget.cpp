@@ -8,11 +8,20 @@
 
 UserProfileWidget::UserProfileWidget(
 	const UserProfile& userProfile,
-	const GameState& gameState,
 	UiAssetsManager& assetsManager)
-	: userProfile(userProfile), gameState(gameState)
+	: userProfile(userProfile)
 {
 	Build(assetsManager);
+}
+
+bool UserProfileWidget::Update(float dTime, const Input& input)
+{
+	bool result = Panel::Update(dTime, input);
+	if (levelLabel)
+	{
+		levelLabel->SetText("Level " + std::to_string(userProfile.GetLevel()));
+	}
+	return result;
 }
 
 void UserProfileWidget::Build(UiAssetsManager& assetsManager)
@@ -40,18 +49,27 @@ void UserProfileWidget::Build(UiAssetsManager& assetsManager)
 	label->color = HudColors::HudText;
 	label->hAlign = HAlign::Left;
 	label->vAlign = VAlign::Top;
-	label->offsetBegin = { avatarBg->size.x + sep, 0};
+	label->offsetBegin = { avatarBg->size.x + sep, 0 };
+
+	levelLabel = Add<Label>(
+		assetsManager.GetRenderer(),
+		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
+		"Level ");
+	levelLabel->color = HudColors::HudText;
+	levelLabel->hAlign = HAlign::Left;
+	levelLabel->vAlign = VAlign::Top;
+	levelLabel->offsetBegin = { avatarBg->size.x + sep, levelLabel->size.y + sep };
 
 	auto* coinsBg = Add<Panel>();
 	coinsBg->hAlign = HAlign::Left;
 	coinsBg->vAlign = VAlign::Top;
-	coinsBg->offsetBegin = { avatarBg->size.x + sep, label->size.y + sep };
-	coinsBg->size = { 40, avatarBg->size.y - label->size.y - sep };
+	coinsBg->offsetBegin = { avatarBg->size.x + sep, levelLabel->size.y + label->size.y + 2 * sep };
+	coinsBg->size = { 40, avatarBg->size.y - levelLabel->size.y - label->size.y - 2 * sep };
 	//coinsBg->color = Utils::Hex2SdlColor("#0070FF");
 
-	auto* coinsWidget = coinsBg->Add<CoinsWidget>(gameState, assetsManager);
+	auto* coinsWidget = coinsBg->Add<CoinsWidget>(userProfile, assetsManager);
 	coinsWidget->hAlign = HAlign::Center;
-	coinsWidget->vAlign = VAlign::Middle;
+	coinsWidget->vAlign = VAlign::Center;
 	//coinsWidget->color = Utils::Hex2SdlColor("#FF70FF");
 	coinsWidget->expandWidth = true;
 	coinsWidget->expandHeight = true;

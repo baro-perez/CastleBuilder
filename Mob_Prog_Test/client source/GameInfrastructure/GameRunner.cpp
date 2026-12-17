@@ -9,8 +9,13 @@ GameRunner::GameRunner(Renderer&& renderer) :
 
 int GameRunner::Run()
 {
+	Uint64 lastTicks = 0;
 	while (running)
 	{
+		const Uint64 now = SDL_GetTicks64();
+		const float dTime = (now - lastTicks) / 1000.0f;
+		lastTicks = now;
+
 		input.BeginFrame();
 		SDL_Event e;
 		while (SDL_PollEvent(&e))
@@ -26,7 +31,7 @@ int GameRunner::Run()
 			input.HandleEvent(e);
 		}
 
-		game->Update();
+		game->Update(dTime);
 		renderer.BeginFrame();
 		game->Render();
 		renderer.EndFrame();

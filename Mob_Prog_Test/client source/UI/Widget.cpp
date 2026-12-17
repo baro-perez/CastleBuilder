@@ -26,7 +26,7 @@ void Widget::Layout(const SDL_FRect& parent)
 	}
 
 	float y;
-	if (vAlign == VAlign::Middle)
+	if (vAlign == VAlign::Center)
 	{
 		y = parent.y + (parent.h - h + offsetEnd.y - offsetBegin.y) * 0.5f;
 	}
@@ -47,7 +47,7 @@ void Widget::Layout(const SDL_FRect& parent)
 	}
 }
 
-bool Widget::Update(const Input& input)
+bool Widget::Update(float dTime, const Input& input)
 {
 	if (!visible)
 	{
@@ -57,7 +57,7 @@ bool Widget::Update(const Input& input)
 	bool over = false;
 	for (auto& child : children)
 	{
-		over |= child->Update(input);
+		over |= child->Update(dTime, input);
 	}
 	return over || (blocksInput && Contains(input.MousePos()));
 }

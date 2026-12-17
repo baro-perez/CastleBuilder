@@ -16,7 +16,7 @@ void FriendsPanel::Build()
 	auto* prev = Add<Button>();
 	prev->texture = assetsManager.LoadTexture(ImgAssets::ArrowLeft);
 	prev->hAlign = HAlign::Left;
-	prev->vAlign = VAlign::Middle;
+	prev->vAlign = VAlign::Center;
 	prev->size = { 32, 32 };
 	prev->onClick = std::bind(&FriendsPanel::ScrollPrev, this);
 
@@ -24,7 +24,7 @@ void FriendsPanel::Build()
 	auto* next = Add<Button>();
 	next->texture = assetsManager.LoadTexture(ImgAssets::ArrowRight);
 	next->hAlign = HAlign::Right;
-	next->vAlign = VAlign::Middle;
+	next->vAlign = VAlign::Center;
 	next->size = { 32, 32 };
 	next->onClick = std::bind(&FriendsPanel::ScrollNext, this);
 
@@ -40,9 +40,9 @@ void FriendsPanel::Build()
 	BuildFriendSlots();
 }
 
-bool FriendsPanel::Update(const Input& input)
+bool FriendsPanel::Update(float dTime, const Input& input)
 {
-	bool result = Panel::Update(input);
+	bool result = Panel::Update(dTime, input);
 
 	if (lastPanelWidth != panel->rect.w)
 	{

@@ -9,7 +9,7 @@ class FriendsPanel : public Panel
 {
 public:
 	FriendsPanel(const UserProfile& userProfile, UiAssetsManager& assetsManager);
-	bool Update(const Input& input) override;
+	bool Update(float dTime, const Input& input) override;
 
 private:
 	const UserProfile& userProfile;

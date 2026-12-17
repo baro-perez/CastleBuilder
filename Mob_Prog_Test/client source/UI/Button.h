@@ -17,7 +17,7 @@ public:
 
 	Button() { blocksInput = true; }
 
-	bool Update(const Input& input) override;
+	bool Update(float dTime, const Input& input) override;
 	void Draw(Renderer& renderer) override;
 
 private:

@@ -7,19 +7,19 @@
 #include <UI/Label.h>
 #include <Utils.h>
 
-HapinessMeter::HapinessMeter(const GameState& gameState,
+HapinessMeter::HapinessMeter(const UserProfile& userProfile,
 	UiAssetsManager& assetsManager)
-	: gameState(gameState)
+	: userProfile(userProfile)
 {
 	Build(assetsManager);
 }
 
-bool HapinessMeter::Update(const Input& input)
+bool HapinessMeter::Update(float dTime, const Input& input)
 {
-	bool result = Panel::Update(input);
+	bool result = Panel::Update(dTime, input);
 	if (progressBar)
 	{
-		int hapiness = gameState.GetHapiness();
+		int hapiness = userProfile.GetHapiness();
 		progressBar->SetValue(hapiness/ (float)GameConstants::MaxHappiness);
 
 		// Set hapiness tier

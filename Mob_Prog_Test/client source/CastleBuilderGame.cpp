@@ -1,12 +1,15 @@
 #include "CastleBuilderGame.h"
 #include <Hud/HudConsts.h>
+#include <Config/Catalog.h>
 
 CastleBuilderGame::CastleBuilderGame(
 	Renderer& renderer, 
 	Input& input,
 	std::string assetsDir,
 	const MapConfig& cfg) :
-	renderer(renderer), input(input), assetsDir(assetsDir),
+	renderer(renderer),
+	input(input),
+	assetsDir(assetsDir),
 	userProfile(
 		"Jacky",
 		ImgAssets::Avatar,
@@ -26,20 +29,22 @@ CastleBuilderGame::CastleBuilderGame(
 			{ "Lou", ImgAssets::Avatar, 12 },
 			{ "Moe", ImgAssets::Avatar, 13 },
 		}
-	)
+	),
+	gameState(userProfile)
 {
+	auto catalog = Catalog::Load(assetsDir + "config/catalog.xml");
+
 	map = std::make_unique<Map>(renderer, cfg, assetsDir);
-	hud = std::make_unique<Hud>(renderer, assetsDir,
-		userProfile, gameState);
+	hud = std::make_unique<Hud>(renderer, assetsDir, userProfile);
 
 	hud->onZoomIn = [&] { map->GetCamera().ZoomIn(); };
 	hud->onZoomOut = [&] { map->GetCamera().ZoomOut(); };
 }
 
-void CastleBuilderGame::Update()
+void CastleBuilderGame::Update(float dTime)
 {
-	auto inputBlocked = hud->Update(input, renderer.OutputSize());
-	map->Update(input, renderer.OutputSize(), inputBlocked);
+	auto inputBlocked = hud->Update(dTime, input, renderer.OutputSize());
+	map->Update(dTime, input, renderer.OutputSize(), inputBlocked);
 }
 
 void CastleBuilderGame::Render()

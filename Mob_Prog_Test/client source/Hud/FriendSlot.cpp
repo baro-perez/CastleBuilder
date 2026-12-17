@@ -12,8 +12,10 @@ void FriendSlot::Build()
 	auto* avatarBg = Add<Panel>();
 	avatarBg->hAlign = HAlign::Center;
 	avatarBg->vAlign = VAlign::Top;
+	avatarBg->color = { 0, 0, 0, 0 };
 	avatarBg->borderThickness = 1.0f;
 	const float avatarSizeFactor = 0.33f;
+	avatarBg->offsetBegin = { 0, 8 };
 	avatarBg->size = { FriendSlot::Size, FriendSlot::Size };
 
 	avatar = avatarBg->Add<Image>();
@@ -28,7 +30,7 @@ void FriendSlot::Build()
 	nameLabel->color = HudColors::HudText;
 	nameLabel->hAlign = HAlign::Center;
 	nameLabel->vAlign = VAlign::Top;
-	nameLabel->offsetBegin = { 0, FriendSlot::Size + 4 };
+	nameLabel->offsetBegin = { 0, FriendSlot::Size + 12 };
 
 	levelLabel = Add<Label>(
 		assetsManager.GetRenderer(),
@@ -36,7 +38,7 @@ void FriendSlot::Build()
 	levelLabel->color = HudColors::HudText;
 	levelLabel->hAlign = HAlign::Center;
 	levelLabel->vAlign = VAlign::Top;
-	levelLabel->offsetBegin = { 0, FontAssets::SmallSize + FriendSlot::Size + 6 };
+	levelLabel->offsetBegin = { 0, FontAssets::SmallSize + FriendSlot::Size + 14 };
 
 	Set(nullptr);
 }

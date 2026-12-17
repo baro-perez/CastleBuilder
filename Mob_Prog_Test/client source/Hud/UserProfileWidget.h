@@ -2,19 +2,21 @@
 #include <UI/Panel.h>
 #include <Core/UserProfile.h>
 #include <UI/UiAssetsManager.h>
-#include <Core/GameState.h>
+#include <Ui/Label.h>
 
 class UserProfileWidget : public Panel
 {
 public:
 	UserProfileWidget(
 		const UserProfile& userProfile,
-		const GameState& gameState,
 		UiAssetsManager& assetsManager);
+
+	bool Update(float dTime, const Input& input) override;
 
 private:
 	const UserProfile& userProfile;
-	const GameState& gameState;
 
 	void Build(UiAssetsManager& assetsManager);
+
+	Label* levelLabel;
 };

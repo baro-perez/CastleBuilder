@@ -17,10 +17,9 @@
 #include "CoinsWidget.h"
 
 Hud::Hud(Renderer& renderer, const std::string& assetsDir,
-	const UserProfile& userProfile, const GameState& gameState) :
+	const UserProfile& userProfile) :
 	assetsManager(renderer, assetsDir),
-	userProfile(userProfile),
-	gameState(gameState)
+	userProfile(userProfile)
 {
 	// Preload fonts
 	assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize);
@@ -38,11 +37,11 @@ void Hud::Build()
 	BuildCornerHud();
 }
 
-bool Hud::Update(const Input& input, SDL_Point windowSize)
+bool Hud::Update(float dTime, const Input& input, SDL_Point windowSize)
 {
 	root.size = { (float)windowSize.x, (float)windowSize.y };
 	root.Layout(SDL_FRect{ 0, 0, (float)windowSize.x, (float)windowSize.y });
-	return root.Update(input);
+	return root.Update(dTime, input);
 }
 
 void Hud::Draw(Renderer& renderer)
@@ -54,7 +53,7 @@ void Hud::BuildRightPanel()
 {
 	auto* panel = root.Add<Panel>();
 	panel->hAlign = HAlign::Right;
-	panel->vAlign = VAlign::Middle;
+	panel->vAlign = VAlign::Center;
 	panel->size = { 32, 0 };
 	panel->expandHeight = true;
 	panel->offsetBegin = panel->offsetEnd = { 12, 12 };
@@ -91,7 +90,7 @@ void Hud::BuildBottomPanel()
 	// Friends panel
 	auto* friendsPanel = panel->Add<FriendsPanel>(userProfile, assetsManager);
 	friendsPanel->hAlign = HAlign::Right;
-	friendsPanel->vAlign = VAlign::Middle;
+	friendsPanel->vAlign = VAlign::Center;
 	friendsPanel->color.a = 0;
 	friendsPanel->borderColor = SDL_Color{ 0xFF, 0x70, 0, 0xFF };
 	friendsPanel->borderThickness = 2;
@@ -104,7 +103,7 @@ void Hud::BuildBottomPanel()
 	auto* shopButton = panel->Add<Button>();
 	shopButton->texture = assetsManager.LoadTexture(ImgAssets::Shop);
 	shopButton->hAlign = HAlign::Right;
-	shopButton->vAlign = VAlign::Middle;
+	shopButton->vAlign = VAlign::Center;
 	shopButton->size = { 128, 128 };
 	shopButton->offsetBegin = shopButton->offsetEnd = { 16, 0 };
 	shopButton->onClick = [&] { if (onShop) { onShop(); } };
@@ -112,7 +111,7 @@ void Hud::BuildBottomPanel()
 
 void Hud::BuildTopHud()
 {
-	auto* happynessMeter = root.Add<HapinessMeter>(gameState, assetsManager);
+	auto* happynessMeter = root.Add<HapinessMeter>(userProfile, assetsManager);
 	happynessMeter->hAlign = HAlign::Center;
 	happynessMeter->vAlign = VAlign::Top;
 	happynessMeter->size = { 400, 60 };
@@ -128,12 +127,12 @@ void Hud::BuildCornerHud()
 	panel->offsetBegin = { 16, 16 };
 
 	auto* userProfileWidget = panel->Add<UserProfileWidget>(
-		userProfile, gameState, assetsManager);
+		userProfile, assetsManager);
 	userProfileWidget->hAlign = HAlign::Left;
 	userProfileWidget->vAlign = VAlign::Top;
 	//userProfileWidget->color = Utils::Hex2SdlColor("#70FF00");
 
-	auto* expMeter = panel->Add<ExpMeter>(gameState, assetsManager);
+	auto* expMeter = panel->Add<ExpMeter>(userProfile, assetsManager);
 	expMeter->hAlign = HAlign::Left;
 	expMeter->vAlign = VAlign::Top;
 	expMeter->size = { 200, FontAssets::MediumSize };

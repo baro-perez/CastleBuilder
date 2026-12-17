@@ -10,7 +10,7 @@ class Map
 public:
 	Map(Renderer& renderer, const MapConfig& cfg, const std::string& assetsDir);
 
-	void Update(const Input& input, SDL_Point viewSize, bool inputBlocked);
+	void Update(float dTime, const Input& input, SDL_Point viewSize, bool inputBlocked);
 	void Draw(Renderer& renderer);
 
 	inline Camera& GetCamera() { return camera; }

@@ -1,13 +1,15 @@
 #include "GameInfrastructure/IGame.h"
-#include "Map/Map.h"
+#include "View/Map.h"
+#include "Config/MapConfig.h"
 #include "Hud/Hud.h"
+#include <Core/GameState.h>
 
 class CastleBuilderGame : public IGame
 {
 public:
 	CastleBuilderGame(Renderer& renderer, Input& input, 
 		std::string assetsDir, const MapConfig& cfg);
-	void Update() override;
+	void Update(float dTime) override;
 	void Render() override;
 
 private:

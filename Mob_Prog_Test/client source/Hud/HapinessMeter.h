@@ -2,16 +2,16 @@
 #include <UI/Panel.h>
 #include <UI/ProgressBar.h>
 #include <UI/UIAssetsManager.h>
-#include <Core/GameState.h>
+#include <Core/UserProfile.h>
 
 class HapinessMeter : public Panel
 {
 public:
-	HapinessMeter(const GameState& gameState, UiAssetsManager& assetsManager);
-	bool Update(const Input& input) override;
+	HapinessMeter(const UserProfile& userProfile, UiAssetsManager& assetsManager);
+	bool Update(float dTime, const Input& input) override;
 
 private:
-	const GameState& gameState;
+	const UserProfile& userProfile;
 
 	ProgressBar* progressBar = nullptr;
 

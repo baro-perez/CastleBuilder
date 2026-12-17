@@ -12,7 +12,7 @@ public:
 
 	void Set(const FriendData* friendData);
 
-	inline static const float Size = 80;
+	inline static const float Size = 64;
 
 private:
 	UiAssetsManager& assetsManager;

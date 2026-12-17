@@ -5,7 +5,7 @@
 #include <GameInfrastructure/Renderer.h>
 
 enum class HAlign { Left, Center, Right };
-enum class VAlign { Top, Middle, Bottom };
+enum class VAlign { Top, Center, Bottom };
 
 // Base widget: position is described relative to the parent (alignment + offset),
 // so the layout adapts when the window is resized.
@@ -41,7 +41,7 @@ public:
 	virtual void Layout(const SDL_FRect& parent);
 
 	// Returns true when the Widget blocks the mouse input
-	virtual bool Update(const Input& input);
+	virtual bool Update(float dTime, const Input& input);
 
 	virtual void Draw(Renderer& renderer);
 
