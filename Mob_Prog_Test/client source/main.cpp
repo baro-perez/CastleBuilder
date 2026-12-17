@@ -62,19 +62,19 @@ std::unique_ptr<GameRunner> CreateGameRunner()
 	std::string assetsDir = baseDir ? baseDir : "./";
 	SDL_free(baseDir);
 
-	auto cfg = MapConfig::Load(assetsDir + "config/map.xml");
+	auto mapConfig = MapConfig::Load(assetsDir + "config/map.xml");
 
-	auto zoomFactor = cfg.camera.zoomLevels[0];
+	auto zoomFactor = mapConfig.camera.zoomLevels[0];
 	auto gameRunner = std::make_unique<GameRunner>(
 		Renderer("CastleBuilder", 
-			(int)std::floor(cfg.width * zoomFactor),
-			(int)std::floor(cfg.height * zoomFactor))
+			(int)std::floor(mapConfig.width * zoomFactor),
+			(int)std::floor(mapConfig.height * zoomFactor))
 		);
 	gameRunner->SetGame(std::make_unique<CastleBuilderGame>(
 		gameRunner->GetRenderer(),
 		gameRunner->GetInput(),
 		assetsDir,
-		cfg));
+		std::move(mapConfig)));
 
 	return gameRunner;
 }

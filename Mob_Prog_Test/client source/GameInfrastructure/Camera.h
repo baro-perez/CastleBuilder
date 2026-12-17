@@ -19,6 +19,7 @@ public:
 	void ZoomIn();
 	void ZoomOut();
 
+	inline SDL_FPoint GetDisplacement() const { return WorldToScreen({ 0.0f, 0.0f }); }
 	inline float GetZoomFactor() const { return zoomFactors[zoomIdx]; }
 	inline int GetZoomIndex() const { return zoomIdx; }
 	void SetZoomIndex(int idx);

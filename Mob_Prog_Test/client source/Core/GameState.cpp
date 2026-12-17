@@ -1,5 +1,6 @@
 #include "GameState.h"
 #include "GameState.h"
+#include "GameState.h"
 #include <stdexcept>
 #include "Building.h"
 #include "Decoration.h"
@@ -18,16 +19,16 @@ void GameState::Update(float dTime)
 	}
 }
 
-void GameState::CreateWorkshop(int posX, int posY, std::shared_ptr<const WorkshopDef> config)
+void GameState::CreateWorkshop(int posX, int posY, std::shared_ptr<const WorkshopDef> def)
 {
 	ThrowIfNotEmptyOrOob(posX, posY);
-	PlaceBuilding(posX, posY, std::make_unique<Workshop>(posX, posY, config));
+	PlaceBuilding(posX, posY, std::make_unique<Workshop>(posX, posY, def));
 }
 
-void GameState::CreateDecoration(int posX, int posY, std::shared_ptr<const DecorationDef> config)
+void GameState::CreateDecoration(int posX, int posY, std::shared_ptr<const DecorationDef> def)
 {
 	ThrowIfNotEmptyOrOob(posX, posY);
-	PlaceBuilding(posX, posY, std::make_unique<Decoration>(posX, posY, config));
+	PlaceBuilding(posX, posY, std::make_unique<Decoration>(posX, posY, def));
 }
 
 void GameState::PlaceBuilding(int posX, int posY, 
@@ -45,7 +46,7 @@ void GameState::PlaceBuilding(int posX, int posY,
 
 void GameState::ThrowIfNotEmptyOrOob(int posX, int posY)
 {
-	if (posX >= config.width || posY >= config.height)
+	if (!InBounds(posX, posY))
 	{
 		throw std::runtime_error("Trying to place building out of bounds");
 	}
@@ -54,4 +55,9 @@ void GameState::ThrowIfNotEmptyOrOob(int posX, int posY)
 	{
 		throw std::runtime_error("Trying to place building on occupied slot");
 	}
+}
+
+bool GameState::InBounds(int posX, int posY)
+{
+	return posX >= 0 && posY >= 0 && posX < config.width && posY < config.height;
 }

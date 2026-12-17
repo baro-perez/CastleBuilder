@@ -21,7 +21,7 @@ public:
 	}
 
 	// World position of grid corner (gx, gy). Tile (gx, gy)'s top vertex is corner (gx, gy).
-	SDL_FPoint GridToWorld(float gx, float gy) const;
+	SDL_FPoint GridToWorld(int gx, int gy) const;
 
 	// Tile under a world point. Returns false if it is outside the grid.
 	bool WorldToGrid(SDL_FPoint world, int& gx, int& gy) const;

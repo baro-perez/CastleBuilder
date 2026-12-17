@@ -28,8 +28,7 @@ Renderer::Renderer(const char* title, int width, int height)
 
 	if (SDL_SetRenderDrawBlendMode(sdlRenderer, SDL_BLENDMODE_BLEND) != 0)
 	{
-		auto err = SDL_GetError();
-		throw std::runtime_error(err);
+		throw std::runtime_error(SDL_GetError());
 	}
 }
 
@@ -73,7 +72,7 @@ TexturePtr Renderer::CreatePlaceholderTexture(int w, int h)
 	SDL_SetRenderTarget(sdlRenderer, tex);
 
 	// Create checkerboard
-	constexpr int kCell = 64;
+	constexpr int kCell = 8;
 	for (int y = 0; y < h; y += kCell)
 	{
 		for (int x = 0; x < w; x += kCell)
@@ -96,6 +95,26 @@ void Renderer::DrawTexture(SDL_Texture* tex, const SDL_FRect& dst)
 
 void Renderer::DrawTexture(SDL_Texture* tex,
 	const SDL_FRect& dst, SDL_Color mod)
+{
+	Uint8 prevR = 0xFF, prevG = 0xFF, prevB = 0xFF, prevA = 0xFF;
+	SDL_GetTextureColorMod(tex, &prevR, &prevG, &prevB);
+	SDL_GetTextureAlphaMod(tex, &prevA);
+
+	SDL_SetTextureColorMod(tex, mod.r, mod.g, mod.b);
+	SDL_SetTextureAlphaMod(tex, mod.a);
+	DrawTexture(tex, dst);
+
+	SDL_SetTextureColorMod(tex, prevR, prevG, prevB);
+	SDL_SetTextureAlphaMod(tex, prevA);
+}
+
+void Renderer::DrawTexture(SDL_Texture* tex, const SDL_Rect& dst)
+{
+	SDL_RenderCopy(sdlRenderer, tex, nullptr, &dst);
+}
+
+void Renderer::DrawTexture(SDL_Texture* tex,
+	const SDL_Rect& dst, SDL_Color mod)
 {
 	Uint8 prevR = 0xFF, prevG = 0xFF, prevB = 0xFF, prevA = 0xFF;
 	SDL_GetTextureColorMod(tex, &prevR, &prevG, &prevB);
@@ -133,7 +152,7 @@ TexturePtr Renderer::LoadTextureOrPlaceholder(
 		std::printf("Image at '%s' not found, using placeholder.\n", path.c_str());
 		texture = CreatePlaceholderTexture(w, h);
 	}
-	return TexturePtr(IMG_LoadTexture(sdlRenderer, path.c_str()));
+	return texture;
 }
 
 void Renderer::DrawLine(SDL_FPoint a, SDL_FPoint b, SDL_Color c)

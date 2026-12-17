@@ -7,6 +7,8 @@ struct GridConfig
 {
 	SDL_Color linesColor;
 	SDL_Color fillColor;
+	SDL_Color ghostValidFillColor;
+	SDL_Color ghostInvalidFillColor;
 
 	int gridWidth = 0;
 	int gridHeight = 0;

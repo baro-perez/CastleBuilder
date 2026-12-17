@@ -23,6 +23,7 @@ class GameState
 
 	private:
 		void ThrowIfNotEmptyOrOob(int posX, int posY);
+		bool InBounds(int posX, int posY);
 		void PlaceBuilding(int posX, int posY, std::unique_ptr<Building>&& newBuilding);
 
 		const MapConfig& config;

@@ -13,5 +13,7 @@
 		tile_height="64"
 		color_lines="#F0F0C0"
 		color_fill="#10F0F030"
+		color_fill_ghost_valid="#10F05030"
+		color_fill_ghost_invalid="#F0501030"
 		/>
 </map>

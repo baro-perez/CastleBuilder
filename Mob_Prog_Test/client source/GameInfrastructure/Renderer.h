@@ -49,6 +49,9 @@ public:
 
 	void DrawTexture(SDL_Texture* tex, const SDL_FRect& dst);
 	void DrawTexture(SDL_Texture* tex, const SDL_FRect& dst, SDL_Color modulateColor);
+	void DrawTexture(SDL_Texture* tex, const SDL_Rect& dst);
+	void DrawTexture(SDL_Texture* tex, const SDL_Rect& dst, SDL_Color modulateColor);
+
 	void FillRect(const SDL_FRect& r, SDL_Color c);
 	void DrawLine(SDL_FPoint a, SDL_FPoint b, SDL_Color c);
 	void FillQuad(const SDL_FPoint p[4], SDL_Color c);

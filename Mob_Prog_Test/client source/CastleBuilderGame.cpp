@@ -1,12 +1,16 @@
 #include "CastleBuilderGame.h"
 #include <Hud/HudConsts.h>
 #include <Config/Catalog.h>
+#include <View/CameraController.h>
+#include <View/MapSelectController.h>
+#include <View/GhostController.h>
 
 CastleBuilderGame::CastleBuilderGame(
 	Renderer& renderer, 
 	Input& input,
 	std::string assetsDir,
-	const MapConfig& mapConfig) :
+	MapConfig&& cfg) :
+	mapConfig(std::move(cfg)),
 	renderer(renderer),
 	input(input),
 	assetsDir(assetsDir),
@@ -30,26 +34,56 @@ CastleBuilderGame::CastleBuilderGame(
 			{ "Moe", ImgAssets::Avatar, 13 },
 		}
 	),
-	gameState(mapConfig, userProfile)
+	gameState(mapConfig, userProfile),
+	camera(mapConfig.camera.zoomLevels)
 {
 	auto catalog = Catalog::Load(assetsDir + "config/catalog.xml");
 
-	map = std::make_unique<Map>(renderer, mapConfig, assetsDir);
+	map = std::make_unique<Map>(renderer, camera, mapConfig, assetsDir);
 	hud = std::make_unique<Hud>(renderer, assetsDir, userProfile);
 
-	hud->onZoomIn = [&] { map->GetCamera().ZoomIn(); };
-	hud->onZoomOut = [&] { map->GetCamera().ZoomOut(); };
+	hud->onZoomIn = [&] { camera.ZoomIn(); };
+	hud->onZoomOut = [&] { camera.ZoomOut(); };
+
+
+	// Setup controllers
+
+	auto mapSelectController = std::make_unique<MapSelectController>(
+		input, camera, map->GetGrid(), mapConfig);
+	auto* mapSelectControllerPtr = mapSelectController.get();
+
+	auto ghostController = std::make_unique<GhostController>(
+		input, camera, map->GetGrid(), mapConfig);
+	auto* ghostControllerPtr = ghostController.get();
+
+	controllers.push_back(std::make_unique<CameraController>(
+		renderer, input, camera, mapConfig));
+	controllers.push_back(std::move(mapSelectController));
+	controllers.push_back(std::move(ghostController));
+
+	modeSwitch = std::make_unique<ControllerModeSwitch>(
+		mapSelectControllerPtr, ghostControllerPtr);
 }
 
 void CastleBuilderGame::Update(float dTime)
 {
 	gameState.Update(dTime);
 	auto inputBlocked = hud->Update(dTime, input, renderer.OutputSize());
-	map->Update(dTime, input, renderer.OutputSize(), inputBlocked);
+
+	for (auto& controller : controllers)
+	{
+		controller->Update(dTime, inputBlocked);
+	}
 }
 
 void CastleBuilderGame::Render()
 {
 	map->Draw(renderer);
+
+	for (auto& controller : controllers)
+	{
+		controller->Draw(renderer);
+	}
+
 	hud->Draw(renderer);
 }

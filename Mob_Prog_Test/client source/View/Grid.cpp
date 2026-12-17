@@ -17,7 +17,7 @@ Grid::Grid(const MapConfig& cfg)
 		cfg.grid.offsetY;
 }
 
-SDL_FPoint Grid::GridToWorld(float gx, float gy) const
+SDL_FPoint Grid::GridToWorld(int gx, int gy) const
 {
 	return { (gx - gy) * tileW * 0.5f + originX,
 			 (gx + gy) * tileH * 0.5f + originY };
@@ -38,7 +38,7 @@ void Grid::Draw(Renderer& r, const Camera& camera,
 	bool showLines, bool hasHover, int hx, int hy,
 	SDL_Color fillColor, SDL_Color lineColor) const
 {
-	auto g2s = [&](float gx, float gy)
+	auto g2s = [&](int gx, int gy)
 		{
 			return camera.WorldToScreen(GridToWorld(gx, gy));
 		};
@@ -47,22 +47,22 @@ void Grid::Draw(Renderer& r, const Camera& camera,
 	{
 		for (int i = 0; i <= height; ++i)
 		{
-			r.DrawLine(g2s((float)i, 0), g2s((float)i, (float)width), lineColor);
+			r.DrawLine(g2s(i, 0), g2s(i, width), lineColor);
 		}
 
 		for (int j = 0; j <= width; ++j)
 		{
-			r.DrawLine(g2s(0, (float)j), g2s((float)height, (float)j), lineColor);
+			r.DrawLine(g2s(0, j), g2s(height, j), lineColor);
 		}
 	}
 
 	if (hasHover)
 	{
 		SDL_FPoint quad[4] = { 
-			g2s((float)hx, (float)hy),             // top
-			g2s((float)hx + 1, (float)hy),         // right
-			g2s((float)hx + 1, (float)hy + 1),     // bottom
-			g2s((float)hx, (float)hy + 1) };       // left
+			g2s(hx, hy),             // top
+			g2s(hx + 1, hy),         // right
+			g2s(hx + 1, hy + 1),     // bottom
+			g2s(hx, hy + 1) };       // left
 		r.FillQuad(quad, fillColor);
 	}
 }
