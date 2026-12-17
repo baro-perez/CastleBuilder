@@ -2,6 +2,7 @@
 #include "WorkshopDef.h"
 #include "DecorationDef.h"
 #include <vector>
+#include <memory>
 #include <pugixml.hpp>
 
 struct Catalog
@@ -10,10 +11,10 @@ public:
 	static Catalog Load(const std::string& xmlPath);
 	static Catalog Load(const pugi::xml_node& mapNode);
 
-	inline const std::vector<WorkshopDef> GetWorkshops() const { return workshops; }
-	inline const std::vector<DecorationDef> GetDecorationDef() const { return decorations; }
+	inline const std::vector<std::shared_ptr<const WorkshopDef>> GetWorkshops() const { return workshops; }
+	inline const std::vector<std::shared_ptr<const DecorationDef>> GetDecorations() const { return decorations; }
 
 private:
-	std::vector<WorkshopDef> workshops;
-	std::vector<DecorationDef> decorations;
+	std::vector<std::shared_ptr<const WorkshopDef>> workshops;
+	std::vector<std::shared_ptr<const DecorationDef>> decorations;
 };

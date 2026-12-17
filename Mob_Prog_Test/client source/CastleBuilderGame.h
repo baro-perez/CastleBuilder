@@ -8,7 +8,7 @@ class CastleBuilderGame : public IGame
 {
 public:
 	CastleBuilderGame(Renderer& renderer, Input& input, 
-		std::string assetsDir, const MapConfig& cfg);
+		std::string assetsDir, const MapConfig& mapConfig);
 	void Update(float dTime) override;
 	void Render() override;
 

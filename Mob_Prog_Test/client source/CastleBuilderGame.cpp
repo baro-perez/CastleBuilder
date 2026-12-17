@@ -6,7 +6,7 @@ CastleBuilderGame::CastleBuilderGame(
 	Renderer& renderer, 
 	Input& input,
 	std::string assetsDir,
-	const MapConfig& cfg) :
+	const MapConfig& mapConfig) :
 	renderer(renderer),
 	input(input),
 	assetsDir(assetsDir),
@@ -30,11 +30,11 @@ CastleBuilderGame::CastleBuilderGame(
 			{ "Moe", ImgAssets::Avatar, 13 },
 		}
 	),
-	gameState(userProfile)
+	gameState(mapConfig, userProfile)
 {
 	auto catalog = Catalog::Load(assetsDir + "config/catalog.xml");
 
-	map = std::make_unique<Map>(renderer, cfg, assetsDir);
+	map = std::make_unique<Map>(renderer, mapConfig, assetsDir);
 	hud = std::make_unique<Hud>(renderer, assetsDir, userProfile);
 
 	hud->onZoomIn = [&] { map->GetCamera().ZoomIn(); };
@@ -43,6 +43,7 @@ CastleBuilderGame::CastleBuilderGame(
 
 void CastleBuilderGame::Update(float dTime)
 {
+	gameState.Update(dTime);
 	auto inputBlocked = hud->Update(dTime, input, renderer.OutputSize());
 	map->Update(dTime, input, renderer.OutputSize(), inputBlocked);
 }

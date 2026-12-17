@@ -19,7 +19,7 @@ bool HapinessMeter::Update(float dTime, const Input& input)
 	bool result = Panel::Update(dTime, input);
 	if (progressBar)
 	{
-		int hapiness = userProfile.GetHapiness();
+		int hapiness = userProfile.GetHappiness();
 		progressBar->SetValue(hapiness/ (float)GameConstants::MaxHappiness);
 
 		// Set hapiness tier

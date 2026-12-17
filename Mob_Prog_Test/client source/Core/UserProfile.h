@@ -19,16 +19,20 @@ public:
 	inline std::vector<FriendData> GetFriends() const { return friends; }
 
 	inline int GetCoins() const { return coins; }
-	inline int GetHapiness() const { return hapiness; }
+	inline int GetHappiness() const { return happiness; }
 	inline int GetExp() const { return exp; }
 	inline int GetLevel() const { return level; }
+
+	void GainCoins(int coins);
+	void GainExp(int exp);
+	void GainHappiness(int happiness);
 
 private:
 	std::string name;
 	std::string avatar;
 	std::vector<FriendData> friends;
-	int coins = 100;
-	int hapiness = 65;
+	int coins = 500;
+	int happiness = 0;
 	int exp = 0;
 	int level = 0;
 };

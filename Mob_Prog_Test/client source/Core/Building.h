@@ -7,15 +7,18 @@ class GameState;
 class Building
 {
 public:
-	inline virtual void OnPlace() {}
+	virtual void OnPlace(GameState& gameState);
 	inline virtual void Update(GameState& gameState, float dTime) {}
 
-	inline Building(int positionX, int positionY) :
-		positionX(positionX), positionY(positionY) {}
+	inline Building(int positionX, int positionY, std::shared_ptr<const BuildingDef> config) :
+		positionX(positionX), positionY(positionY), config(config) {}
 
 	virtual ~Building() = default;
 
 protected:
 	int positionX;
 	int positionY;
+
+private:
+	std::shared_ptr<const BuildingDef> config;
 };

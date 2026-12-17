@@ -27,6 +27,7 @@ DecorationDef DecorationDef::Load(const pugi::xml_node& node)
 	def.image = node.attribute("img").as_string();
 	def.description = node.attribute("description").as_string();
 	def.cost = node.attribute("cost").as_int();
+	def.exp = node.attribute("exp").as_int();
 	def.minLevel = node.attribute("min_level").as_int();
 	def.hapiness = node.attribute("happiness").as_int();
 	return def;

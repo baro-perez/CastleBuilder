@@ -27,7 +27,8 @@ WorkshopDef WorkshopDef::Load(const pugi::xml_node& node)
 	def.image = node.attribute("img").as_string();
 	def.description = node.attribute("description").as_string();
 	def.cost = node.attribute("cost").as_int();
+	def.exp = node.attribute("exp").as_int();
 	def.minLevel = node.attribute("min_level").as_int();
-	def.goldGen = node.attribute("gold_gen").as_float();
+	def.coinsGen = node.attribute("coin_gen").as_float();
 	return def;
 }

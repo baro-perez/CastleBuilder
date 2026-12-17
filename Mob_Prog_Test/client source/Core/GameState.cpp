@@ -1,11 +1,12 @@
 #include "GameState.h"
+#include "GameState.h"
 #include <stdexcept>
 #include "Building.h"
 #include "Decoration.h"
 #include "Workshop.h"
 
-GameState::GameState(UserProfile& userProfile) :
-	userProfile(userProfile) {}
+GameState::GameState(const MapConfig& config, UserProfile& userProfile) :
+	userProfile(userProfile), config(config) {}
 
 GameState::~GameState() = default;
 
@@ -17,24 +18,38 @@ void GameState::Update(float dTime)
 	}
 }
 
-void GameState::CreateWorkshop(int posX, int posY, const WorkshopDef& config)
+void GameState::CreateWorkshop(int posX, int posY, std::shared_ptr<const WorkshopDef> config)
 {
-	ThrowIfNotEmpty(posX, posY);
-	buildings.emplace(
-		std::make_pair(posX, posY),
-		std::make_unique<Workshop>(posX, posY, config));
+	ThrowIfNotEmptyOrOob(posX, posY);
+	PlaceBuilding(posX, posY, std::make_unique<Workshop>(posX, posY, config));
 }
 
-void GameState::CreateDecoration(int posX, int posY, const DecorationDef& config)
+void GameState::CreateDecoration(int posX, int posY, std::shared_ptr<const DecorationDef> config)
 {
-	ThrowIfNotEmpty(posX, posY);
-	buildings.emplace(
-		std::make_pair(posX, posY),
-		std::make_unique<Decoration>(posX, posY, config));
+	ThrowIfNotEmptyOrOob(posX, posY);
+	PlaceBuilding(posX, posY, std::make_unique<Decoration>(posX, posY, config));
 }
 
-void GameState::ThrowIfNotEmpty(int posX, int posY)
+void GameState::PlaceBuilding(int posX, int posY, 
+	std::unique_ptr<Building>&& newBuilding)
 {
+	auto [it, inserted] = buildings.emplace(std::make_pair(posX, posY), std::move(newBuilding));
+	if (!inserted)
+	{
+		throw std::runtime_error("Couldn't insert new building");
+	}
+
+	auto& building = it->second;
+	building->OnPlace(*this);
+}
+
+void GameState::ThrowIfNotEmptyOrOob(int posX, int posY)
+{
+	if (posX >= config.width || posY >= config.height)
+	{
+		throw std::runtime_error("Trying to place building out of bounds");
+	}
+
 	if (buildings.find(std::make_pair(posX, posY)) != buildings.end())
 	{
 		throw std::runtime_error("Trying to place building on occupied slot");

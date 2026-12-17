@@ -8,5 +8,6 @@ struct BuildingDef
 	std::string description;
 	std::string image;
 	int cost = 0;
+	int exp = 0;
 	int minLevel = 0;
 };

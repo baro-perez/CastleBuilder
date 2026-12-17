@@ -4,7 +4,7 @@
 
 struct WorkshopDef : public BuildingDef
 {
-	float goldGen = 1.0f;
+	float coinsGen = 1.0f;
 
 	static WorkshopDef Load(const std::string& xmlPath);
 	static WorkshopDef Load(const pugi::xml_node& node);

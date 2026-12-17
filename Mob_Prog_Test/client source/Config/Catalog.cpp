@@ -27,11 +27,11 @@ Catalog Catalog::Load(const pugi::xml_node& node)
 		auto tag = child.name();
 		if (!std::strcmp(tag, "workshop"))
 		{
-			catalog.workshops.push_back(WorkshopDef::Load(child));
+			catalog.workshops.push_back(std::make_shared<WorkshopDef>(WorkshopDef::Load(child)));
 		}
 		else if (!std::strcmp(tag, "decoration"))
 		{
-			catalog.decorations.push_back(DecorationDef::Load(child));
+			catalog.decorations.push_back(std::make_shared< DecorationDef>(DecorationDef::Load(child)));
 		}
 		else
 		{

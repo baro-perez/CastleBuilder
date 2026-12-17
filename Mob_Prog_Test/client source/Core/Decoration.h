@@ -5,16 +5,18 @@
 
 class Decoration : public Building
 {
-	public:
-		const DecorationDef& config;
+public:
+	std::shared_ptr<const DecorationDef> config;
 
-		inline Decoration(
-			int positionX,
-			int positionY,
-			const DecorationDef& config) :
-			Building(positionX, positionY),
-			config(config) {}
-		
-		void OnPlace() override;
-		void Update(GameState& gameState, float dTime) override;
+	inline Decoration(
+		int positionX,
+		int positionY,
+		std::shared_ptr<const DecorationDef> config) :
+		Building(positionX, positionY, config),
+		config(config)
+	{
+	}
+
+	void OnPlace(GameState& gameState) override;
+	void Update(GameState& gameState, float dTime) override;
 };
