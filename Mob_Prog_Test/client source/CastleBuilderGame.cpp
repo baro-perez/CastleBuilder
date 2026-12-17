@@ -12,18 +12,19 @@ CastleBuilderGame::CastleBuilderGame(
 		ImgAssets::Avatar,
 		{
 			// Friends
-			{ { "Ann", ImgAssets::Avatar } },
-			{ { "Bob", ImgAssets::Avatar } },
-			{ { "Carl", ImgAssets::Avatar } },
-			{ { "Diane", ImgAssets::Avatar } },
-			{ { "Edd", ImgAssets::Avatar } },
-			{ { "Fran", ImgAssets::Avatar } },
-			{ { "Greg", ImgAssets::Avatar } },
-			{ { "Harry", ImgAssets::Avatar } },
-			{ { "Ian", ImgAssets::Avatar } },
-			{ { "Jay", ImgAssets::Avatar } },
-			{ { "Kevin", ImgAssets::Avatar } },
-			{ { "Lou", ImgAssets::Avatar } },
+			{ "Ann", ImgAssets::Avatar },
+			{ "Bob", ImgAssets::Avatar },
+			{ "Carl", ImgAssets::Avatar },
+			{ "Diane", ImgAssets::Avatar },
+			{ "Edd", ImgAssets::Avatar },
+			{ "Fran", ImgAssets::Avatar },
+			{ "Greg", ImgAssets::Avatar },
+			{ "Harry", ImgAssets::Avatar },
+			{ "Ian", ImgAssets::Avatar },
+			{ "Jay", ImgAssets::Avatar },
+			{ "Kevin", ImgAssets::Avatar },
+			{ "Lou", ImgAssets::Avatar },
+			{ "Moe", ImgAssets::Avatar },
 		}
 	)
 {

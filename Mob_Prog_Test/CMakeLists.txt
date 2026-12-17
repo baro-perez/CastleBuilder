@@ -31,7 +31,7 @@ foreach(SOURCE_FILE ${CLIENT_SOURCES})
     message(STATUS "  ${SOURCE_FILE}")
 endforeach()
 
-add_executable(CastleBuilder ${CLIENT_SOURCES})
+add_executable(CastleBuilder ${CLIENT_SOURCES} "client source/Hud/FriendSlot.cpp")
 target_include_directories(CastleBuilder PRIVATE "${CLIENT_SOURCE_DIR}")
 
 target_link_libraries(CastleBuilder PRIVATE

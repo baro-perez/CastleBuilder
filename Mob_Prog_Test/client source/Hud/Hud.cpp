@@ -89,7 +89,7 @@ void Hud::BuildBottomPanel()
 	panel->color = Utils::Hex2SdlColor("#ffa800");
 
 	// Friends panel
-	auto* friendsPanel = panel->Add<FriendsPanel>(userProfile);
+	auto* friendsPanel = panel->Add<FriendsPanel>(userProfile, assetsManager);
 	friendsPanel->hAlign = HAlign::Right;
 	friendsPanel->vAlign = VAlign::Middle;
 	friendsPanel->color.a = 0;

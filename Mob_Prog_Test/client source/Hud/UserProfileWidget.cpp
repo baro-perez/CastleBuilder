@@ -20,7 +20,6 @@ void UserProfileWidget::Build(UiAssetsManager& assetsManager)
 	const int sep = 4;
 
 	auto* avatarBg = Add<Panel>();
-	avatarBg->color = HudColors::HudText;
 	avatarBg->hAlign = HAlign::Left;
 	avatarBg->vAlign = VAlign::Top;
 	avatarBg->borderThickness = 1.0f;
@@ -50,7 +49,6 @@ void UserProfileWidget::Build(UiAssetsManager& assetsManager)
 	coinsBg->size = { 40, avatarBg->size.y - label->size.y - sep };
 	//coinsBg->color = Utils::Hex2SdlColor("#0070FF");
 
-	const int coinsHeight = 50;
 	auto* coinsWidget = coinsBg->Add<CoinsWidget>(gameState, assetsManager);
 	coinsWidget->hAlign = HAlign::Center;
 	coinsWidget->vAlign = VAlign::Middle;

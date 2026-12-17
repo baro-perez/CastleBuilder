@@ -1,11 +1,20 @@
 #pragma once
+#include <string>
 
-struct FriendData
+class FriendData
 {
 public:
-	FriendData(const UserProfile& profile) : profile(profile) {}
-	inline const UserProfile& GetProfile() const { profile; }
+	FriendData(
+		const std::string& name,
+		const std::string& avatar)
+		: name(name), avatar(avatar)
+	{
+	}
+
+	inline std::string GetName() const { return name; }
+	inline std::string GetAvatar() const { return avatar; }
 
 private:
-	UserProfile profile;
+	std::string name;
+	std::string avatar;
 };
