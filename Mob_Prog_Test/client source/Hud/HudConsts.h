@@ -19,7 +19,7 @@ namespace FontAssets
 {
 	const std::string Roboto = "Roboto_SemiCondensed-Medium.ttf";
 	const int SmallSize = 14;
-	const int MediumSize = 25;
+	const int MediumSize = 18;
 	const int LargeSize = 40;
 }
 

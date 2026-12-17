@@ -12,6 +12,15 @@ FriendsPanel::FriendsPanel(const UserProfile& userProfile, UiAssetsManager& asse
 
 void FriendsPanel::Build()
 {
+	auto* label = Add<Label>(
+		assetsManager.GetRenderer(),
+		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::MediumSize),
+		"Friends");
+	label->color = HudColors::HudText;
+	label->hAlign = HAlign::Left;
+	label->vAlign = VAlign::Top;
+	label->offsetBegin = { 8, 8 };
+
 	// Next
 	auto* prev = Add<Button>();
 	prev->texture = assetsManager.LoadTexture(ImgAssets::ArrowLeft);
@@ -60,6 +69,8 @@ void FriendsPanel::BuildFriendSlots()
 	int slots = (int)std::floor(panelWidth / slotWidth);
 	float slotsWidth = slots * slotWidth;
 
+	auto friends = userProfile.GetFriends();
+
 	// Account for the minimum separation, if not enough, reduce number of slots
 	auto extraRoom = panelWidth - (slotsWidth + (slots - 1) * minSep);
 	while (extraRoom < 0)
@@ -68,6 +79,9 @@ void FriendsPanel::BuildFriendSlots()
 		slotsWidth -= slotWidth;
 		extraRoom = panelWidth - (slotsWidth + (slots - 1) * minSep);
 	}
+
+	scrollPage = slots == 0 ? 0 :
+		std::clamp(scrollPage, 0, (int)std::ceil(friends.size() / (float)slots) - 1);
 
 	// We're going to spread evenly
 	float sep = (panelWidth - slotsWidth) / (slots + 1);
@@ -78,14 +92,12 @@ void FriendsPanel::BuildFriendSlots()
 		slotWidgets.erase(slotWidgets.begin() + slots, slotWidgets.end());
 	}
 
-	auto friends = userProfile.GetFriends();
-
 	// Set existing slots
 	int i;
 	for (i = 0; i < slotWidgets.size(); ++i)
 	{
 		auto friendData = GetFriend(friends, i + scrollPage * slots);
-		SetFriendSlot(slotWidgets[i], friendData, i, slotsWidth, sep);
+		SetFriendSlot(slotWidgets[i], friendData, i, slotWidth, sep);
 	}
 
 	// Create new slots
@@ -128,8 +140,9 @@ void FriendsPanel::Scroll(bool fwd)
 {
 	auto friends = userProfile.GetFriends();
 
-	scrollPage = std::clamp(scrollPage + (fwd ? 1 : -1),
-		0, (int)std::ceil(friends.size() / slotWidgets.size()));
+	scrollPage = slotWidgets.size() == 0 ? 0 :
+		std::clamp(scrollPage + (fwd ? 1 : -1),
+		0, (int)std::ceil(friends.size() / (float)slotWidgets.size()) - 1);
 
 	for (int i = 0; i < slotWidgets.size(); ++i)
 	{
