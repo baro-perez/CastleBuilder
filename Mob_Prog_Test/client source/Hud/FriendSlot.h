@@ -12,14 +12,15 @@ public:
 
 	void Set(const FriendData* friendData);
 
-	inline static const float Size = 92;
+	inline static const float Size = 80;
 
 private:
 	UiAssetsManager& assetsManager;
 	const FriendData* friendData;
 
 	Image* avatar = nullptr;
-	Label* label = nullptr;
+	Label* nameLabel = nullptr;
+	Label* levelLabel = nullptr;
 
 	void Build();
 };
