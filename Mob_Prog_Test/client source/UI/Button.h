@@ -13,7 +13,7 @@ public:
 	// not owned
 	SDL_Texture* texture = nullptr;
 
-	SDL_Color modulateColor { 0xFF, 0xFF, 0xFF, 0xFF };
+	SDL_Color modulateColor = { 0xFF, 0xFF, 0xFF, 0xFF };
 
 	Button() { blocksInput = true; }
 

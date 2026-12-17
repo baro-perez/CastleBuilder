@@ -2,9 +2,9 @@
 #include <SDL.h>
 #include <functional>
 #include <string>
-#include <map>
 #include <GameInfrastructure/Renderer.h>
 #include <UI/Widget.h>
+#include <UI/UiAssetsManager.h>
 #include <Core/GameState.h>
 #include <Core/UserProfile.h>
 
@@ -22,10 +22,9 @@ public:
 	bool Update(const Input& input, SDL_Point windowSize);
 	void Draw(Renderer& renderer);
 
+	inline UiAssetsManager& GetAssetsManager() { return assetsManager; }
+
 private:
-	SDL_Texture* LoadTexture(const std::string& file);
-	TTF_Font* LoadFont(const std::string& ttfFile, int size);
-	std::map<int, FontPtr>& GetFontPack(const std::string& ttfFile);
 
 	void Build();
 
@@ -36,12 +35,8 @@ private:
 
 	const UserProfile& userProfile;
 	const GameState& gameState;
-	Renderer& renderer;
-	std::string assetsDir;
 
-	// Owned assets
-	std::map<std::string, TexturePtr> textures;
-	std::map<std::string, std::map<int, FontPtr>> fonts;
+	UiAssetsManager assetsManager;
 
 	// declared last: destroyed first, before the textures/fonts it uses
 	Widget root;

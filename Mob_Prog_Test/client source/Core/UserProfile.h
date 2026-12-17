@@ -6,9 +6,17 @@
 class UserProfile
 {
 public:
-	inline std::string GetName() { return name; }
-	inline std::string GetAvatar() { return avatar; }
-	inline std::vector<FriendData> GetFriends() { return friends; }
+	UserProfile(
+		const std::string& name,
+		const std::string& avatar,
+		const std::vector<FriendData>& friends = {})
+		: name(name), avatar(avatar), friends(friends)
+	{
+	}
+
+	inline std::string GetName() const { return name; }
+	inline std::string GetAvatar() const { return avatar; }
+	inline std::vector<FriendData> GetFriends() const { return friends; }
 
 private:
 	std::string name;

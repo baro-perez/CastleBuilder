@@ -3,7 +3,7 @@
      and set width/height to its pixel size. If the image is missing,
      a placeholder checkerboard of this size is generated. -->
 <map width="2000" height="1404" url="img/Map1.jpg">
-	<camera zoom_levels="0.5,0.8,1.5" initial_zoom_level="0" />
+	<camera zoom_levels="0.5,0.8,1.5" initial_zoom_level="1" />
 	<grid 
 		grid_width="12"
 		grid_height="12"

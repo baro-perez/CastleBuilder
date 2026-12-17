@@ -1,6 +1,7 @@
 #include "Renderer.h"
 #include <SDL_image.h>
 #include <stdexcept>
+#include <Utils.h>
 
 Renderer::Renderer(const char* title, int width, int height)
 {
@@ -94,17 +95,18 @@ void Renderer::DrawTexture(SDL_Texture* tex, const SDL_FRect& dst)
 }
 
 void Renderer::DrawTexture(SDL_Texture* tex,
-	const SDL_FRect& dst, SDL_Color modulateColor)
+	const SDL_FRect& dst, SDL_Color mod)
 {
-	auto a = 1 - modulateColor.a;
-	Uint8 prevR = 0xFF, prevG = 0xFF, prevB = 0xFF;
-	SDL_GetTextureColorMod(tex,
-		&prevR, &prevG, &prevR);
-	SDL_SetTextureColorMod(tex,
-		modulateColor.r * a, modulateColor.g * a, modulateColor.b * a);
+	Uint8 prevR = 0xFF, prevG = 0xFF, prevB = 0xFF, prevA = 0xFF;
+	SDL_GetTextureColorMod(tex, &prevR, &prevG, &prevB);
+	SDL_GetTextureAlphaMod(tex, &prevA);
+
+	SDL_SetTextureColorMod(tex, mod.r, mod.g, mod.b);
+	SDL_SetTextureAlphaMod(tex, mod.a);
 	DrawTexture(tex, dst);
-	SDL_SetTextureColorMod(tex,
-		prevR, prevG, prevB);
+
+	SDL_SetTextureColorMod(tex, prevR, prevG, prevB);
+	SDL_SetTextureAlphaMod(tex, prevA);
 }
 
 void Renderer::FillRect(const SDL_FRect& r, SDL_Color c)

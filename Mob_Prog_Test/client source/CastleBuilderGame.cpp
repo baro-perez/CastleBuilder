@@ -1,11 +1,31 @@
 #include "CastleBuilderGame.h"
+#include <Hud/HudConsts.h>
 
 CastleBuilderGame::CastleBuilderGame(
 	Renderer& renderer, 
 	Input& input,
 	std::string assetsDir,
 	const MapConfig& cfg) :
-	renderer(renderer), input(input), assetsDir(assetsDir)
+	renderer(renderer), input(input), assetsDir(assetsDir),
+	userProfile(
+		"Jacky",
+		ImgAssets::Avatar,
+		{
+			// Friends
+			{ { "Ann", ImgAssets::Avatar } },
+			{ { "Bob", ImgAssets::Avatar } },
+			{ { "Carl", ImgAssets::Avatar } },
+			{ { "Diane", ImgAssets::Avatar } },
+			{ { "Edd", ImgAssets::Avatar } },
+			{ { "Fran", ImgAssets::Avatar } },
+			{ { "Greg", ImgAssets::Avatar } },
+			{ { "Harry", ImgAssets::Avatar } },
+			{ { "Ian", ImgAssets::Avatar } },
+			{ { "Jay", ImgAssets::Avatar } },
+			{ { "Kevin", ImgAssets::Avatar } },
+			{ { "Lou", ImgAssets::Avatar } },
+		}
+	)
 {
 	map = std::make_unique<Map>(renderer, cfg, assetsDir);
 	hud = std::make_unique<Hud>(renderer, assetsDir,

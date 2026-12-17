@@ -32,11 +32,11 @@ void Label::Draw(Renderer& r)
 	{
 		if (shadow)
 		{
-			SDL_SetTextureColorMod(texture.get(), 0, 0, 0);
-			r.DrawTexture(texture.get(), SDL_FRect{ rect.x + 1, rect.y + 1, rect.w, rect.h });
+			r.DrawTexture(texture.get(), 
+				SDL_FRect{ rect.x + 1, rect.y + 1, rect.w, rect.h },
+				shadowColor);
 		}
-		SDL_SetTextureColorMod(texture.get(), color.r, color.g, color.b);
-		r.DrawTexture(texture.get(), rect);
+		r.DrawTexture(texture.get(), rect, color);
 	}
 	Widget::Draw(r);
 }

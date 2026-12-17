@@ -13,7 +13,7 @@ void Widget::Layout(const SDL_FRect& parent)
 	float x;
 	if (hAlign == HAlign::Center)
 	{
-		x = parent.x + (parent.w - w + offsetEnd.x - offsetBegin.x) * 0.5f;
+		x = parent.x + (parent.w - w + offsetBegin.x - offsetEnd.x) * 0.5f;
 	}
 	else if (hAlign == HAlign::Right)
 	{
@@ -28,7 +28,6 @@ void Widget::Layout(const SDL_FRect& parent)
 	float y;
 	if (vAlign == VAlign::Middle)
 	{
-		y = parent.y + (parent.h - h) * 0.5f + offsetBegin.y;
 		y = parent.y + (parent.h - h + offsetEnd.y - offsetBegin.y) * 0.5f;
 	}
 	else if (vAlign == VAlign::Bottom)

@@ -1,8 +1,6 @@
 #include "Hud.h"
-#include <algorithm>
-#include <cstdio>
-#include <stdexcept>
 
+#include <cmath>
 #include <Utils.h>
 #include <UI/Widget.h>
 #include <UI/Panel.h>
@@ -20,62 +18,16 @@
 
 Hud::Hud(Renderer& renderer, const std::string& assetsDir,
 	const UserProfile& userProfile, const GameState& gameState) :
-	renderer(renderer),
-	assetsDir(assetsDir),
+	assetsManager(renderer, assetsDir),
 	userProfile(userProfile),
 	gameState(gameState)
 {
 	// Preload fonts
-	LoadFont(FontAssets::Roboto, FontAssets::SmallSize);
-	LoadFont(FontAssets::Roboto, FontAssets::MediumSize);
-	LoadFont(FontAssets::Roboto, FontAssets::LargeSize);
+	assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize);
+	assetsManager.LoadFont(FontAssets::Roboto, FontAssets::MediumSize);
+	assetsManager.LoadFont(FontAssets::Roboto, FontAssets::LargeSize);
 
 	Build();
-}
-
-SDL_Texture* Hud::LoadTexture(const std::string& file)
-{
-	auto it = textures.find(file);
-	if (it != textures.end())
-	{
-		return it->second.get();
-	}
-
-	TexturePtr texture = renderer.LoadTexture(assetsDir + "img/" + file);
-	if (!texture) std::printf("UI image '%s' not found.\n", file.c_str());
-	SDL_Texture* raw = texture.get();
-	textures[file] = std::move(texture);
-	return raw;
-}
-
-std::map<int, FontPtr>& Hud::GetFontPack(const std::string& ttfFile)
-{
-	auto it = fonts.find(ttfFile);
-	if (it == fonts.end())
-	{
-		it = fonts.emplace(ttfFile, std::map<int, FontPtr>{}).first;
-	}
-	return it->second;
-}
-
-TTF_Font* Hud::LoadFont(const std::string& ttfFile, int size)
-{
-	auto& fontPack = GetFontPack(ttfFile);
-	auto it = fontPack.find(size);
-	if (it != fontPack.end())
-	{
-		return it->second.get();
-	}
-	FontPtr font;
-	font.reset(TTF_OpenFont((assetsDir + "img/fonts/" + ttfFile).c_str(), size));
-	if (!font.get())
-	{
-		std::printf("Font '%s' not found.\n", ttfFile.c_str());
-	}
-
-	TTF_Font* raw = font.get();
-	fontPack[size] = std::move(font);
-	return raw;
 }
 
 void Hud::Build()
@@ -110,7 +62,7 @@ void Hud::BuildRightPanel()
 
 	// Zoom In
 	auto* zoomIn = panel->Add<Button>();
-	zoomIn->texture = LoadTexture(ImgAssets::ZoomIn);
+	zoomIn->texture = assetsManager.LoadTexture(ImgAssets::ZoomIn);
 	zoomIn->hAlign = HAlign::Center;
 	zoomIn->vAlign = VAlign::Top;
 	zoomIn->size = { 32, 32 };
@@ -119,7 +71,7 @@ void Hud::BuildRightPanel()
 
 	// Zoom Out
 	auto* zoomOut = panel->Add<Button>();
-	zoomOut->texture = LoadTexture(ImgAssets::ZoomOut);
+	zoomOut->texture = assetsManager.LoadTexture(ImgAssets::ZoomOut);
 	zoomOut->hAlign = HAlign::Center;
 	zoomOut->vAlign = VAlign::Top;
 	zoomOut->size = { 32, 32 };
@@ -150,7 +102,7 @@ void Hud::BuildBottomPanel()
 
 	// Shop Button
 	auto* shopButton = panel->Add<Button>();
-	shopButton->texture = LoadTexture(ImgAssets::Shop);
+	shopButton->texture = assetsManager.LoadTexture(ImgAssets::Shop);
 	shopButton->hAlign = HAlign::Right;
 	shopButton->vAlign = VAlign::Middle;
 	shopButton->size = { 128, 128 };
@@ -160,41 +112,37 @@ void Hud::BuildBottomPanel()
 
 void Hud::BuildTopHud()
 {
-	auto* happynessMeter = root.Add<HapinessMeter>(gameState);
+	auto* happynessMeter = root.Add<HapinessMeter>(gameState, assetsManager);
 	happynessMeter->hAlign = HAlign::Center;
 	happynessMeter->vAlign = VAlign::Top;
 	happynessMeter->size = { 400, 60 };
 	happynessMeter->offsetBegin = { 0, 16 };
-	happynessMeter->color = Utils::Hex2SdlColor("#FFFF00");
+	//happynessMeter->color = Utils::Hex2SdlColor("#FFFF00");
 }
 
 void Hud::BuildCornerHud()
 {
-	const int offsetX = 16;
-	const int offsetY = 16;
-	const int setaration = 4;
+	const int sep = 4;
 
-	const int profileHeight = 32;
-	auto* userProfileWidget = root.Add<UserProfileWidget>(userProfile);
+	auto* panel = root.Add<Panel>();
+	panel->offsetBegin = { 16, 16 };
+
+	auto* userProfileWidget = panel->Add<UserProfileWidget>(
+		userProfile, gameState, assetsManager);
 	userProfileWidget->hAlign = HAlign::Left;
 	userProfileWidget->vAlign = VAlign::Top;
-	userProfileWidget->size = { 200, profileHeight };
-	userProfileWidget->offsetBegin = { offsetX, offsetY };
-	userProfileWidget->color = Utils::Hex2SdlColor("#70FF00");
+	//userProfileWidget->color = Utils::Hex2SdlColor("#70FF00");
 
-	const int expHeight = 50;
-	auto* expMeter = root.Add<ExpMeter>(gameState);
+	auto* expMeter = panel->Add<ExpMeter>(gameState, assetsManager);
 	expMeter->hAlign = HAlign::Left;
 	expMeter->vAlign = VAlign::Top;
-	expMeter->size = { 200, expHeight };
-	expMeter->offsetBegin = { offsetX, offsetY + profileHeight };
-	expMeter->color = Utils::Hex2SdlColor("#707000");
+	expMeter->size = { 200, FontAssets::MediumSize };
+	expMeter->offsetBegin = { 0, userProfileWidget->size.y + sep };
+	//expMeter->color = Utils::Hex2SdlColor("#707000");
 
-	const int coinsHeight = 50;
-	auto* coinsWidget = root.Add<CoinsWidget>(gameState);
-	coinsWidget->hAlign = HAlign::Left;
-	coinsWidget->vAlign = VAlign::Top;
-	coinsWidget->size = { 200, coinsHeight };
-	coinsWidget->offsetBegin = { offsetX, offsetY + profileHeight + expHeight };
-	coinsWidget->color = Utils::Hex2SdlColor("#FF7000");
+	panel->size = {
+		std::max(userProfileWidget->size.x, expMeter->size.x),
+		userProfileWidget->size.y + sep + expMeter->size.y
+	};
+	//panel->color = Utils::Hex2SdlColor("#FF7070");
 }

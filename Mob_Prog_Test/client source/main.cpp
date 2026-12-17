@@ -64,7 +64,7 @@ std::unique_ptr<GameRunner> CreateGameRunner()
 
 	auto cfg = MapConfig::Load(assetsDir + "config/map.xml");
 
-	auto zoomFactor = cfg.camera.zoomLevels[cfg.camera.initialZoomLevel];
+	auto zoomFactor = cfg.camera.zoomLevels[0];
 	auto gameRunner = std::make_unique<GameRunner>(
 		Renderer("CastleBuilder", 
 			(int)std::floor(cfg.width * zoomFactor),

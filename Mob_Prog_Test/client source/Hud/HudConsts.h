@@ -1,4 +1,6 @@
+#pragma once
 #include <string>
+#include <Utils.h>
 
 namespace ImgAssets
 {
@@ -12,10 +14,24 @@ namespace ImgAssets
 	const std::string Avatar = "profile.png";
 	const std::string Close = "close.png";
 }
+
 namespace FontAssets
 {
 	const std::string Roboto = "Roboto_SemiCondensed-Medium.ttf";
 	const int SmallSize = 14;
 	const int MediumSize = 25;
 	const int LargeSize = 40;
+}
+
+namespace HudColors
+{
+	const SDL_Color HudText = Utils::Hex2SdlColor("#F0F0D0");
+	const SDL_Color ProgressBarBg = Utils::Hex2SdlColor("#ababa9");
+
+	const SDL_Color ExpColor = Utils::Hex2SdlColor("#00e4fd");
+
+	const SDL_Color HappyColor = Utils::Hex2SdlColor("#3bfd00");
+	const SDL_Color SatisfiedColor = Utils::Hex2SdlColor("#fde500");
+	const SDL_Color UnsatisfiedColor = Utils::Hex2SdlColor("#fd8b00");
+	const SDL_Color UnhappyColor = Utils::Hex2SdlColor("#fd4c00");
 }

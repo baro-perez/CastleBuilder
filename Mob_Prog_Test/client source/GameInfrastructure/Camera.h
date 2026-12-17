@@ -11,7 +11,11 @@ public:
 	void SetWorldSize(float w, float h);
 	void SetViewSize(float w, float h);
 
-	void Pan(float screenDx, float screenDy);   // drag: content follows the mouse
+	void CenterOnWorld(float x, float y);
+
+	// using mouse deltas and current zoom level
+	void Pan(float screenDx, float screenDy);
+
 	void ZoomIn();
 	void ZoomOut();
 

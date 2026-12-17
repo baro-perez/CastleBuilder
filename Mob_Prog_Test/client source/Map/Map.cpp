@@ -6,7 +6,15 @@ Map::Map(Renderer& renderer, const MapConfig& cfg, const std::string& assetsDir)
 	texture = renderer.LoadTextureOrPlaceholder(
 		assetsDir + cfg.url, cfg.width, cfg.height);
 	camera.SetWorldSize((float)cfg.width, (float)cfg.height);
+
+	auto viewSize = renderer.OutputSize();
+	camera.SetViewSize(viewSize.x, viewSize.y);
 	camera.SetZoomIndex(cfg.camera.initialZoomLevel);
+
+	// Center camera
+	camera.CenterOnWorld(
+		cfg.width * 0.5f + cfg.grid.offsetX,
+		cfg.height * 0.5f + cfg.grid.offsetY);
 }
 
 void Map::Update(const Input& input, SDL_Point viewSize, bool inputBlocked)

@@ -10,6 +10,14 @@ void Camera::SetWorldSize(float w, float h) { worldW = w; worldH = h; Clamp(); }
 
 void Camera::SetViewSize(float w, float h) { viewW = w; viewH = h; Clamp(); }
 
+void Camera::CenterOnWorld(float x, float y)
+{
+	auto zoom = GetZoomFactor();
+	this->x = x - viewW / (2.0f * zoom);
+	this->y = y - viewH / (2.0f * zoom);
+	Clamp();
+}
+
 void Camera::Pan(float dx, float dy)
 {
 	x -= dx / GetZoomFactor();
