@@ -72,7 +72,7 @@ void ShopItemWidget::Build()
 	coinImg->hAlign = HAlign::Center;
 	coinImg->vAlign = VAlign::Top;
 	coinImg->size = { FontAssets::SmallSize, FontAssets::SmallSize };
-	coinImg->offsetBegin.x = -16;
+	coinImg->offsetBegin.x = -(coinImg->size.x + 4);
 	coinImg->offsetBegin.y = 2;
 }
 

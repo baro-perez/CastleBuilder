@@ -22,6 +22,22 @@ void ShopWindowContent::Build()
 	expandHeight = true;
 
 	// Next
+	auto* decButton = Add<Button>();
+	decButton->texture = assetsManager.LoadTexture("decoration/bridge.png");
+	decButton->hAlign = HAlign::Left;
+	decButton->vAlign = VAlign::Top;
+	decButton->size = { 32, 32 };
+	decButton->onClick = std::bind(&ShopWindowContent::ShowDecorations, this);
+
+	auto* workButton = Add<Button>();
+	workButton->texture = assetsManager.LoadTexture("workshop/property.png");
+	workButton->hAlign = HAlign::Left;
+	workButton->vAlign = VAlign::Top;
+	workButton->size = { 32, 32 };
+	workButton->offsetBegin.y = 32 + 4;
+	workButton->onClick = std::bind(&ShopWindowContent::ShowWorkshops, this);
+
+	// Next
 	auto* prev = Add<Button>();
 	prev->texture = assetsManager.LoadTexture(ImgAssets::ArrowLeft);
 	prev->hAlign = HAlign::Left;
@@ -46,18 +62,15 @@ void ShopWindowContent::Build()
 	panel->expandWidth = true;
 	panel->expandHeight = true;
 
-	items.clear();
-	Utils::AddRange(items, catalog.GetDecorations());
-	Utils::AddRange(items, catalog.GetWorkshops());
-
-	BuildSlots();
+	ShowWorkshops();
 }
 
 bool ShopWindowContent::Update(float dTime, const Input& input, bool inputBlocked)
 {
 	bool result = Panel::Update(dTime, input, inputBlocked);
 
-	if (lastPanelWidth != panel->rect.w)
+	if (lastPanelWidth != panel->rect.w ||
+		lastPanelHeight != panel->rect.h)
 	{
 		BuildSlots();
 	}
@@ -130,6 +143,7 @@ void ShopWindowContent::BuildSlots()
 	}
 
 	lastPanelWidth = panelWidth;
+	lastPanelHeight = panelHeight;
 }
 
 const BuildingDefPtr ShopWindowContent::GetBuildingDef(
@@ -175,4 +189,19 @@ void ShopWindowContent::Scroll(bool fwd)
 		auto buildingDef = GetBuildingDef(items, i + scrollPage * (int)slotWidgets.size());
 		slotWidgets[i]->Set(buildingDef);
 	}
+}
+
+void ShopWindowContent::ShowWorkshops()
+{
+	items.clear();
+	Utils::AddRange(items, catalog.GetWorkshops());
+	BuildSlots();
+}
+
+void ShopWindowContent::ShowDecorations()
+{
+
+	items.clear();
+	Utils::AddRange(items, catalog.GetDecorations());
+	BuildSlots();
 }

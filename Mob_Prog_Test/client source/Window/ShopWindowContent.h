@@ -46,6 +46,7 @@ private:
 
 	Panel* panel = nullptr;
 	float lastPanelWidth = 0;
+	float lastPanelHeight = 0;
 	int scrollPage = 0;
 
 	std::vector<BuildingDefPtr> items;
@@ -54,4 +55,7 @@ private:
 	inline void ScrollPrev() { Scroll(false);  }
 	inline void ScrollNext() { Scroll(true); }
 	void Scroll(bool forward);
+
+	void ShowWorkshops();
+	void ShowDecorations();
 };
