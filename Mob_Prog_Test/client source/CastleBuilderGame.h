@@ -6,6 +6,7 @@
 #include <Core/GameState.h>
 #include <View/IGameController.h>
 #include <ControllerModeSwitch.h>
+#include <PersistenceManager.h>
 
 class CastleBuilderGame : public IGame
 {
@@ -30,6 +31,7 @@ private:
 	UserProfile userProfile;
 	GameState gameState;
 	Camera camera;
+	PersistenceManager persistenceManager;
 
 	std::vector<std::unique_ptr<IGameController>> controllers;
 };

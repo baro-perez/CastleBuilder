@@ -18,5 +18,6 @@ public:
 	}
 
 	void OnPlace(GameState& gameState) override;
+	void OnDelete(GameState& gameState) override;
 	void Update(GameState& gameState, float dTime) override;
 };

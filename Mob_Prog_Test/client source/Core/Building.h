@@ -14,6 +14,7 @@ public:
 	virtual ~Building() = default;
 
 	virtual void OnPlace(GameState& gameState);
+	virtual void OnDelete(GameState& gameState);
 	inline virtual void Update(GameState& gameState, float dTime) {}
 
 	inline const BuildingDef GetConfig() const { return *config; }

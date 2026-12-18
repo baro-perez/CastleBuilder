@@ -8,6 +8,11 @@ void Decoration::OnPlace(GameState& gameState)
 	gameState.GetUserProfile().GainHappiness(config->hapiness);
 }
 
+void Decoration::OnDelete(GameState& gameState)
+{
+	Building::OnDelete(gameState);
+	gameState.GetUserProfile().GainHappiness(-config->hapiness);
+}
 void Decoration::Update(GameState& gameState, float dTime)
 {
 }

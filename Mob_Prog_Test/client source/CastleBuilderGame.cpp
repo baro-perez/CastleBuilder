@@ -35,7 +35,8 @@ CastleBuilderGame::CastleBuilderGame(
 		}
 	),
 	gameState(mapConfig, userProfile),
-	camera(mapConfig.camera.zoomLevels)
+	camera(mapConfig.camera.zoomLevels),
+	persistenceManager(gameState)
 {
 	auto catalog = Catalog::Load(assetsDir + "config/catalog.xml");
 
@@ -64,6 +65,7 @@ CastleBuilderGame::CastleBuilderGame(
 	controllers.push_back(std::move(mapSelectController));
 	controllers.push_back(std::move(ghostController));
 
+	persistenceManager.ReloadFromFile();
 	gameState.CreateBuilding(0, 0, catalog.GetDecorations()[0]);
 	gameState.CreateBuilding(9, 9, catalog.GetWorkshops()[1]);
 	gameState.CreateBuilding(9, 10, catalog.GetWorkshops()[2]);

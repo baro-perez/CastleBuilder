@@ -19,12 +19,16 @@ class GameState
 		void CreateBuilding(int posX, int posY, std::shared_ptr<const BuildingDef> config);
 		inline UserProfile& GetUserProfile() const { return userProfile; }
 
+		Event<int, int, const Building&> OnPlacingBuilding;
 		Event<int, int, const Building&> OnPlacedBuilding;
+		Event<int, int, const Building&> OnDeletingBuilding;
+		Event<int, int> OnDeletedBuilding;
 
 	private:
 		void ThrowIfNotEmptyOrOob(int posX, int posY);
 		bool InBounds(int posX, int posY);
 		void PlaceBuilding(int posX, int posY, std::unique_ptr<Building>&& newBuilding);
+		void DeleteBuilding(int posX, int posY);
 
 		const MapConfig& config;
 		UserProfile& userProfile;

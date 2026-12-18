@@ -38,7 +38,7 @@ void GameState::CreateBuilding(int posX, int posY, std::shared_ptr<const Buildin
 	}
 }
 
-void GameState::PlaceBuilding(int posX, int posY, 
+void GameState::PlaceBuilding(int posX, int posY,
 	std::unique_ptr<Building>&& newBuilding)
 {
 	auto [it, inserted] = buildings.emplace(std::make_pair(posX, posY), std::move(newBuilding));
@@ -48,8 +48,25 @@ void GameState::PlaceBuilding(int posX, int posY,
 	}
 
 	auto& building = it->second;
+
+	OnPlacingBuilding.Invoke(posX, posY, *building);
 	building->OnPlace(*this);
 	OnPlacedBuilding.Invoke(posX, posY, *building);
+}
+
+void GameState::DeleteBuilding(int posX, int posY)
+{
+	auto it = buildings.find(std::make_pair(posX, posY));
+	if (it == buildings.end())
+	{
+		throw std::runtime_error("Trying to delete building at empty space");
+	}
+
+	auto& building = it->second;
+	OnDeletingBuilding.Invoke(posX, posY, *building);
+	building->OnDelete(*this);
+	buildings.erase(it);
+	OnDeletedBuilding.Invoke(posX, posY);
 }
 
 void GameState::ThrowIfNotEmptyOrOob(int posX, int posY)
