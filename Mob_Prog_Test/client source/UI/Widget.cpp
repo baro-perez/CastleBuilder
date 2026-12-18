@@ -54,9 +54,10 @@ bool Widget::Update(float dTime, const Input& input, bool inputBlocked)
 		return false;
 	}
 
-	for (auto& child : children)
+	//Update backwards (if drawn last, might block input first)
+	for (int i = (int)children.size() - 1; i >= 0; --i)
 	{
-		inputBlocked |= child->Update(dTime, input, inputBlocked);
+		inputBlocked |= children[i]->Update(dTime, input, inputBlocked);
 	}
 	return inputBlocked || (blocksInput && Contains(input.MousePos()));
 }

@@ -76,6 +76,15 @@ void Hud::BuildRightPanel()
 	zoomOut->size = { 32, 32 };
 	zoomOut->offsetBegin = zoomOut->offsetEnd = { 0, 40 + 32 + 8 };
 	zoomOut->onClick = [&] { if (onZoomOut) { onZoomOut(); } };
+
+	// Toggle grid
+	auto* toggleGrid = panel->Add<Button>();
+	toggleGrid->texture = assetsManager.LoadTexture(ImgAssets::Grid);
+	toggleGrid->hAlign = HAlign::Center;
+	toggleGrid->vAlign = VAlign::Top;
+	toggleGrid->size = { 32, 32 };
+	toggleGrid->offsetBegin = toggleGrid->offsetEnd = { 0, 40 + (32 + 8) * 2 };
+	toggleGrid->onClick = [&] { if (onToggleGrid) { onToggleGrid(); } };
 }
 
 void Hud::BuildBottomPanel()

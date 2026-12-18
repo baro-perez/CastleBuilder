@@ -12,6 +12,7 @@ class Hud
 public:
 	std::function<void()> onZoomIn;
 	std::function<void()> onZoomOut;
+	std::function<void()> onToggleGrid;
 	std::function<void()> onShop;
 
 	Hud(Renderer& renderer, const std::string& assetsDir,

@@ -19,6 +19,7 @@ public:
 
 	virtual void DrawImpl(Renderer& renderer) override;
 	virtual void SetEnabled(bool enabled) override;
+	void ToggleGrid();
 
 protected:
 	virtual void UpdateImpl(float dTime, bool inputBlockedByUI) override;

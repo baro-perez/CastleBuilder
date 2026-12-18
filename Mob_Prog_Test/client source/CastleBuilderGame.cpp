@@ -47,16 +47,20 @@ CastleBuilderGame::CastleBuilderGame(
 
 	// Setup controllers
 
+	auto cameraController = std::make_unique<CameraController>(
+		renderer, input, camera, mapConfig);
+	auto* cameraControllerPtr = cameraController.get();
+
 	auto mapSelectController = std::make_unique<MapSelectController>(
 		input, *map, camera);
 	auto* mapSelectControllerPtr = mapSelectController.get();
+	hud->onToggleGrid = [&, mapSelectControllerPtr] { mapSelectControllerPtr->ToggleGrid(); };
 
 	auto ghostController = std::make_unique<GhostController>(
 		input, camera, map->GetGrid(), mapConfig);
 	auto* ghostControllerPtr = ghostController.get();
 
-	controllers.push_back(std::make_unique<CameraController>(
-		renderer, input, camera, mapConfig));
+	controllers.push_back(std::move(cameraController));
 	controllers.push_back(std::move(mapSelectController));
 	controllers.push_back(std::move(ghostController));
 

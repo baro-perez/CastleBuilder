@@ -5,7 +5,7 @@ void MapSelectController::UpdateImpl(float dTime, bool inputBlockedByUi)
 	// Grid overlay
 	if (input.KeyPressed(SDL_SCANCODE_G))
 	{
-		showGridLines = !showGridLines;
+		ToggleGrid();
 	}
 
 	auto& grid = map.GetGrid();
@@ -35,6 +35,11 @@ void MapSelectController::UpdateImpl(float dTime, bool inputBlockedByUi)
 			}
 		}
 	}
+}
+
+void MapSelectController::ToggleGrid()
+{
+	showGridLines = !showGridLines;
 }
 
 void MapSelectController::DrawImpl(Renderer& renderer)

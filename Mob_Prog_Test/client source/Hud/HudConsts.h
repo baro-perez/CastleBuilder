@@ -6,6 +6,7 @@ namespace ImgAssets
 {
 	const std::string ZoomIn = "zoomin.png";
 	const std::string ZoomOut = "zoomout.png";
+	const std::string Grid = "grid.png";
 	const std::string ArrowLeft = "previous.png";
 	const std::string ArrowRight = "next.png";
 	const std::string Shop = "shop.png";

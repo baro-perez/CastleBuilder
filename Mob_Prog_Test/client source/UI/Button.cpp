@@ -7,10 +7,11 @@ bool Button::Update(float dTime, const Input& input, bool inputBlocked)
 		return false;
 	}
 
-	// Update children first
-	for (auto& child : children)
+	// Update backwards (if drawn last, might block input first)
+	// Don't use Widget::Update because we don't want to self-block
+	for (int i = (int)children.size() - 1; i >= 0; --i)
 	{
-		inputBlocked |= child->Update(dTime, input, inputBlocked);
+		inputBlocked |= children[i]->Update(dTime, input, inputBlocked);
 	}
 
 	if (inputBlocked)
@@ -19,6 +20,8 @@ bool Button::Update(float dTime, const Input& input, bool inputBlocked)
 		pressed = false;
 		return true;
 	}
+
+
 
 	hovered = Contains(input.MousePos());
 	pressed = hovered && input.ButtonDown(SDL_BUTTON_LEFT);
