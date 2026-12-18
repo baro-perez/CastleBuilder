@@ -45,6 +45,9 @@ out
 # VS
 .vs
 
+# Delivery file
+alvaro_perez.zip
+
 # CMake
 CMakeLists.txt.user
 CMakeCache.txt
