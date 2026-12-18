@@ -3,11 +3,11 @@
      and set width/height to its pixel size. If the image is missing,
      a placeholder checkerboard of this size is generated. -->
 <catalog>
-	<decoration id="dec_bridge" name="Bridge" img="bridge" description="Not the golden one" exp="250" cost="200" min_level="0" happiness="10"/>
-	<decoration id="dec_hangar" name="Hangar" img="hangar" description="Don't leave me hanging" exp="30" cost="500" min_level="3" happiness="20"/>
-	<workshop id="wrk_drugstore" name="Drugstore" img="drugstore" description="Of the healing kind" exp="250" cost="50" min_level="0" coin_gen="5"/>
-	<workshop id="wrk_property" name="Property" img="property" description="Everyone's dream" exp="250" cost="100" min_level="0" coin_gen="10"/>
-	<workshop id="wrk_temple" name="Temple" img="Temple-icon" description="(Nondenominational)" exp="40" cost="200" min_level="2" coin_gen="20"/>
-	<workshop id="wrk_museum" name="Museum" img="museum" description="Get cultured!" exp="500" cost="400" min_level="3" coin_gen="30"/>
-	<workshop id="wrk_government" name="Govermemt" img="government" description="One to rule them all" exp="1000" cost="1000" min_level="4" coin_gen="100"/>
+	<decoration id="dec_bridge" name="Bridge" img="decoration/bridge.png" description="Not the golden one" exp="250" cost="200" min_level="0" happiness="10"/>
+	<decoration id="dec_hangar" name="Hangar" img="decoration/hangar.png" description="Don't leave me hanging" exp="30" cost="500" min_level="3" happiness="20"/>
+	<workshop id="wrk_drugstore" name="Drugstore" img="workshop/drugstore.png" description="Of the healing kind" exp="250" cost="50" min_level="0" coin_gen="5"/>
+	<workshop id="wrk_property" name="Property" img="workshop/property.png" description="Everyone's dream" exp="250" cost="100" min_level="0" coin_gen="10"/>
+	<workshop id="wrk_temple" name="Temple" img="workshop/Temple-icon.png" description="(Nondenominational)" exp="40" cost="200" min_level="2" coin_gen="20"/>
+	<workshop id="wrk_museum" name="Museum" img="workshop/museum.png" description="Get cultured!" exp="500" cost="400" min_level="3" coin_gen="30"/>
+	<workshop id="wrk_government" name="Govermemt" img="workshop/government.png" description="One to rule them all" exp="1000" cost="1000" min_level="4" coin_gen="100"/>
 </catalog>

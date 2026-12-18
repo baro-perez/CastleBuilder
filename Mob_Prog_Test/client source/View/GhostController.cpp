@@ -32,6 +32,7 @@ void GhostController::UpdateImpl(float dTime, bool inputBlockedByUi)
 			ghostState = GhostState::HoverValid;
 			if (input.Clicked(SDL_BUTTON_LEFT))
 			{
+				// Commit ghost
 				std::function<void(int,int)> onCommit = onCommitGhost;
 				ghostState = GhostState::None;
 				ghostSprite = 0;
@@ -65,6 +66,7 @@ void GhostController::DrawImpl(Renderer& renderer)
 
 	if (hasGridHover && ghostSprite)
 	{
+		// Draw sprite
 		SDL_FPoint tl = camera.GetDisplacement();
 		auto z = camera.GetZoomFactor();
 

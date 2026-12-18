@@ -5,6 +5,8 @@
 #include "Building.h"
 #include "Decoration.h"
 #include "Workshop.h"
+#include <Config/DecorationDef.h>
+#include <Config/WorkshopDef.h>
 
 GameState::GameState(const MapConfig& config, UserProfile& userProfile) :
 	userProfile(userProfile), config(config) {}
@@ -19,16 +21,21 @@ void GameState::Update(float dTime)
 	}
 }
 
-void GameState::CreateWorkshop(int posX, int posY, std::shared_ptr<const WorkshopDef> def)
+void GameState::CreateBuilding(int posX, int posY, std::shared_ptr<const BuildingDef> def)
 {
 	ThrowIfNotEmptyOrOob(posX, posY);
-	PlaceBuilding(posX, posY, std::make_unique<Workshop>(posX, posY, def));
-}
-
-void GameState::CreateDecoration(int posX, int posY, std::shared_ptr<const DecorationDef> def)
-{
-	ThrowIfNotEmptyOrOob(posX, posY);
-	PlaceBuilding(posX, posY, std::make_unique<Decoration>(posX, posY, def));
+	if (auto workshopDef = std::dynamic_pointer_cast<const WorkshopDef>(def))
+	{
+		PlaceBuilding(posX, posY, std::make_unique<Workshop>(posX, posY, workshopDef));
+	}
+	else if (auto decorationDef = std::dynamic_pointer_cast<const DecorationDef>(def))
+	{
+		PlaceBuilding(posX, posY, std::make_unique<Decoration>(posX, posY, decorationDef));
+	}
+	else
+	{
+		throw std::runtime_error("Unsupported BuildingDef type");
+	}
 }
 
 void GameState::PlaceBuilding(int posX, int posY, 
@@ -42,6 +49,7 @@ void GameState::PlaceBuilding(int posX, int posY,
 
 	auto& building = it->second;
 	building->OnPlace(*this);
+	OnPlacedBuilding.Invoke(posX, posY, *building);
 }
 
 void GameState::ThrowIfNotEmptyOrOob(int posX, int posY)

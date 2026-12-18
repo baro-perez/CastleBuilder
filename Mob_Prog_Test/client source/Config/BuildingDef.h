@@ -10,4 +10,7 @@ struct BuildingDef
 	int cost = 0;
 	int exp = 0;
 	int minLevel = 0;
+
+	// Force polymorphic
+	virtual ~BuildingDef() = default;
 };

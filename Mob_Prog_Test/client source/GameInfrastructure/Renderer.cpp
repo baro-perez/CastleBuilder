@@ -77,8 +77,9 @@ TexturePtr Renderer::CreatePlaceholderTexture(int w, int h)
 	{
 		for (int x = 0; x < w; x += kCell)
 		{
-			bool a = ((x / kCell) + (y / kCell)) % 2 == 0;
-			SDL_SetRenderDrawColor(sdlRenderer, a ? 140 : 120, a ? 190 : 170, 90, 255);
+			bool odd = ((x / kCell) + (y / kCell)) % 2 == 0;
+			SDL_SetRenderDrawColor(sdlRenderer, 
+				192, odd ? 192 : 32, 192, 255);
 			SDL_Rect r{ x, y, kCell, kCell };
 			SDL_RenderFillRect(sdlRenderer, &r);
 		}

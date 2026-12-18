@@ -2,9 +2,9 @@
 #include <map>
 #include <memory>
 #include "UserProfile.h"
-#include <Config/DecorationDef.h>
-#include <Config/WorkshopDef.h>
+#include <Config/BuildingDef.h>
 #include <Config/MapConfig.h>
+#include <Event.h>
 
 class Building;
 
@@ -16,10 +16,10 @@ class GameState
 
 		void Update(float dTime);
 
-		void CreateWorkshop(int posX, int posY, std::shared_ptr<const WorkshopDef> config);
-		void CreateDecoration(int posX, int posY, std::shared_ptr<const DecorationDef> config);
-
+		void CreateBuilding(int posX, int posY, std::shared_ptr<const BuildingDef> config);
 		inline UserProfile& GetUserProfile() const { return userProfile; }
+
+		Event<int, int, const Building&> OnPlacedBuilding;
 
 	private:
 		void ThrowIfNotEmptyOrOob(int posX, int posY);

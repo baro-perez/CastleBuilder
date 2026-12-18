@@ -39,17 +39,16 @@ CastleBuilderGame::CastleBuilderGame(
 {
 	auto catalog = Catalog::Load(assetsDir + "config/catalog.xml");
 
-	map = std::make_unique<Map>(renderer, camera, mapConfig, assetsDir);
+	map = std::make_unique<Map>(renderer, camera, mapConfig, assetsDir, gameState);
 	hud = std::make_unique<Hud>(renderer, assetsDir, userProfile);
 
 	hud->onZoomIn = [&] { camera.ZoomIn(); };
 	hud->onZoomOut = [&] { camera.ZoomOut(); };
 
-
 	// Setup controllers
 
 	auto mapSelectController = std::make_unique<MapSelectController>(
-		input, camera, map->GetGrid(), mapConfig);
+		input, *map, camera);
 	auto* mapSelectControllerPtr = mapSelectController.get();
 
 	auto ghostController = std::make_unique<GhostController>(
@@ -60,6 +59,9 @@ CastleBuilderGame::CastleBuilderGame(
 		renderer, input, camera, mapConfig));
 	controllers.push_back(std::move(mapSelectController));
 	controllers.push_back(std::move(ghostController));
+
+	gameState.CreateBuilding(0, 0, catalog.GetDecorations()[0]);
+	gameState.CreateBuilding(9, 9, catalog.GetWorkshops()[4]);
 
 	modeSwitch = std::make_unique<ControllerModeSwitch>(
 		mapSelectControllerPtr, ghostControllerPtr);
@@ -78,12 +80,13 @@ void CastleBuilderGame::Update(float dTime)
 
 void CastleBuilderGame::Render()
 {
-	map->Draw(renderer);
+	map->DrawBg(renderer);
 
 	for (auto& controller : controllers)
 	{
 		controller->Draw(renderer);
 	}
 
+	map->DrawBuildings(renderer);
 	hud->Draw(renderer);
 }

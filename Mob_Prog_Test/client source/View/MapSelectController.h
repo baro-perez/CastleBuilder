@@ -1,24 +1,19 @@
 #pragma once
 #include "IGameController.h"
-#include <Core/GameState.h>
 #include <GameInfrastructure/Renderer.h>
 #include <GameInfrastructure/Input.h>
-#include <GameInfrastructure/Camera.h>
-#include <View/Grid.h>
-#include <Config/MapConfig.h>
+#include <View/Map.h>
 
 class MapSelectController : public IGameController
 {
 public:
 	inline MapSelectController(
 		const Input& input,
-		const Camera& camera,
-		const Grid& grid,
-		const MapConfig& mapConfig) :
+		const Map& map,
+		const Camera& camera) :
 		input(input),
-		camera(camera),
-		grid(grid),
-		mapConfig(mapConfig)
+		map(map),
+		camera(camera)
 	{}
 
 	virtual void DrawImpl(Renderer& renderer) override;
@@ -34,7 +29,6 @@ private:
 	int gridHoverX;
 	int gridHoverY;
 
+	const Map& map;
 	const Camera& camera;
-	const Grid& grid;
-	const MapConfig& mapConfig;
 };
