@@ -4,17 +4,30 @@
 #include <GameInfrastructure/Input.h>
 #include <View/Map.h>
 #include <View/Buildingview.h>
+#include <ActionList.h>
+#include <ControllerModeSwitch.h>
+#include <string>
 
 class MapSelectController : public IGameController
 {
 public:
 	inline MapSelectController(
 		const Input& input,
+		Renderer& renderer,
 		const Map& map,
-		const Camera& camera) :
+		const Camera& camera,
+		Hud& hud,
+		GameState& gameState,
+		ActionList& lateUpdate,
+		ControllerModeSwitch& controllerModeSwitch) :
 		input(input),
+		renderer(renderer),
 		map(map),
-		camera(camera)
+		hud(hud),
+		gameState(gameState),
+		camera(camera),
+		lateUpdate(lateUpdate),
+		controllerModeSwitch(controllerModeSwitch)
 	{}
 
 	virtual void DrawImpl(Renderer& renderer) override;
@@ -23,6 +36,8 @@ public:
 
 protected:
 	virtual void UpdateImpl(float dTime, bool inputBlockedByUI) override;
+
+	void OnBuildingClicked();
 
 private:
 	const Input& input;
@@ -34,5 +49,10 @@ private:
 
 	const Map& map;
 	const Camera& camera;
+	Renderer& renderer;
+	Hud& hud;
+	GameState& gameState;
 	BuildingView* hoverBuildingView = nullptr;
+	ActionList& lateUpdate;
+	ControllerModeSwitch& controllerModeSwitch;
 };

@@ -12,7 +12,7 @@ void Workshop::Update(GameState& gameState, float dTime)
 {
 	Building::Update(gameState, dTime);
 	timeAccumulator += dTime;
-	auto newCoinsF = dTime * config->coinsGen;
+	auto newCoinsF = timeAccumulator * config->coinsGen;
 	auto newCoins = (int)std::floor(newCoinsF);
 	timeAccumulator = newCoinsF - newCoins;
 

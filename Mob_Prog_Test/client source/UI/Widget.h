@@ -29,13 +29,7 @@ public:
 	virtual ~Widget() = default;
 
 	template <typename T, typename... Args>
-	T* Add(Args&&... args)
-	{
-		auto child = std::make_unique<T>(std::forward<Args>(args)...);
-		T* raw = child.get();
-		children.push_back(std::move(child));
-		return raw;
-	}
+	T* Add(Args&&... args);
 	bool Remove(Widget* widget);
 
 	// Set position according to parent
@@ -51,3 +45,12 @@ public:
 protected:
 	std::vector<std::unique_ptr<Widget>> children;
 };
+
+template<typename T, typename ...Args>
+inline T* Widget::Add(Args && ...args)
+{
+	auto child = std::make_unique<T>(std::forward<Args>(args)...);
+	T* raw = child.get();
+	children.push_back(std::move(child));
+	return raw;
+}

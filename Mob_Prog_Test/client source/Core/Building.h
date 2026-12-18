@@ -18,6 +18,8 @@ public:
 	inline virtual void Update(GameState& gameState, float dTime) {}
 
 	inline const BuildingDef GetConfig() const { return *config; }
+	inline int GetPositionX() const { return positionX; }
+	inline int GetPositionY() const { return positionY; }
 
 
 protected:

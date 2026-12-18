@@ -1,20 +1,19 @@
 #pragma once
 
-#include <View/MapSelectController.h>
-#include <View/GhostController.h>
+class MapSelectController;
+class GhostController;
 
 class ControllerModeSwitch
 {
 public:
 	enum Mode { Normal, Ghost, Popup };
 
-	inline ControllerModeSwitch(
-		MapSelectController* const mapSelectController,
-		GhostController* const ghostController) :
-		mode(Mode::Normal),
-		mapSelectController(mapSelectController),
-		ghostController(ghostController)
+	inline void Init(
+		MapSelectController* mapSelectCtrl,
+		GhostController* ghostCtrl)
 	{
+		mapSelectController = mapSelectCtrl;
+		ghostController = ghostCtrl;
 		SwitchMode(Mode::Normal);
 	}
 
@@ -23,7 +22,7 @@ public:
 
 private:
 	Mode mode;
-	MapSelectController* const mapSelectController;
-	GhostController* const ghostController;
+	MapSelectController* mapSelectController;
+	GhostController* ghostController;
 
 };

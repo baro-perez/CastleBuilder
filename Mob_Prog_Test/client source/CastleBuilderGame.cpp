@@ -6,6 +6,7 @@
 #include <View/GhostController.h>
 #include <UI/ModalWindow.h>
 #include <Window/BaseWindow.h>
+#include <Window/BuildingInfoWindowContent.h>
 
 CastleBuilderGame::CastleBuilderGame(
 	Renderer& renderer, 
@@ -55,7 +56,7 @@ CastleBuilderGame::CastleBuilderGame(
 	auto* cameraControllerPtr = cameraController.get();
 
 	auto mapSelectController = std::make_unique<MapSelectController>(
-		input, *map, camera);
+		input, renderer, *map, camera, *hud, gameState, lateUpdate, modeSwitch);
 	auto* mapSelectControllerPtr = mapSelectController.get();
 	hud->onToggleGrid = [&, mapSelectControllerPtr] { mapSelectControllerPtr->ToggleGrid(); };
 
@@ -68,21 +69,8 @@ CastleBuilderGame::CastleBuilderGame(
 	controllers.push_back(std::move(ghostController));
 
 	persistenceManager.ReloadFromFile();
-	gameState.CreateBuilding(0, 0, catalog.GetDecorations()[0]);
-	gameState.CreateBuilding(9, 9, catalog.GetWorkshops()[1]);
-	gameState.CreateBuilding(9, 10, catalog.GetWorkshops()[2]);
-	gameState.CreateBuilding(10, 9, catalog.GetWorkshops()[3]);
-	gameState.CreateBuilding(10, 10, catalog.GetWorkshops()[4]);
 
-	auto* baseWindow = hud->GetRoot()->Add<ModalWindow<BaseWindow>>(
-		"Test",
-		SDL_FPoint {600, 400},
-		renderer,
-		hud->GetAssetsManager()
-	);
-
-	modeSwitch = std::make_unique<ControllerModeSwitch>(
-		mapSelectControllerPtr, ghostControllerPtr);
+	modeSwitch.Init(mapSelectControllerPtr, ghostControllerPtr);
 }
 
 void CastleBuilderGame::Update(float dTime)
@@ -94,6 +82,8 @@ void CastleBuilderGame::Update(float dTime)
 	{
 		controller->Update(dTime, inputBlocked);
 	}
+
+	lateUpdate.Consume();
 }
 
 void CastleBuilderGame::Render()

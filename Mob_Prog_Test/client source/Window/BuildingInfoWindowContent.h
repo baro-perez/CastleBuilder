@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <UI/Panel.h>
 #include <Core/GameState.h>
 #include <UI/UiAssetsManager.h>
@@ -10,14 +11,15 @@ class BuildingInfoWindowContent : public Panel
 public:
 	BuildingInfoWindowContent(
 		const Building& building,
-		int posX, int posY,
 		GameState& gameState,
+		Renderer& renderer,
 		UiAssetsManager& assetsManager);
+
+	std::function<void()> onClose;
 
 private:
 	const Building& building;
-	int posX, posY;
 	GameState& gameState;
 
-	void Build(UiAssetsManager& assetsManager);
+	void Build(Renderer& renderer, UiAssetsManager& assetsManager);
 };

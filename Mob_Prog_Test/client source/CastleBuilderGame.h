@@ -7,6 +7,7 @@
 #include <View/IGameController.h>
 #include <ControllerModeSwitch.h>
 #include <PersistenceManager.h>
+#include <ActionList.h>
 
 class CastleBuilderGame : public IGame
 {
@@ -26,7 +27,7 @@ private:
 
 	std::unique_ptr<Map> map;
 	std::unique_ptr<Hud> hud;
-	std::unique_ptr <ControllerModeSwitch> modeSwitch;
+	ControllerModeSwitch modeSwitch;
 
 	UserProfile userProfile;
 	GameState gameState;
@@ -34,4 +35,6 @@ private:
 	PersistenceManager persistenceManager;
 
 	std::vector<std::unique_ptr<IGameController>> controllers;
+
+	ActionList lateUpdate;
 };

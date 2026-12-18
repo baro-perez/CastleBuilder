@@ -18,6 +18,7 @@
 
 Hud::Hud(Renderer& renderer, const std::string& assetsDir,
 	const UserProfile& userProfile) :
+	renderer(renderer),
 	assetsManager(renderer, assetsDir),
 	userProfile(userProfile)
 {

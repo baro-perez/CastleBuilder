@@ -21,16 +21,16 @@ void GameState::Update(float dTime)
 	}
 }
 
-void GameState::CreateBuilding(int posX, int posY, std::shared_ptr<const BuildingDef> def)
+Building* GameState::CreateBuilding(int posX, int posY, std::shared_ptr<const BuildingDef> def)
 {
 	ThrowIfNotEmptyOrOob(posX, posY);
 	if (auto workshopDef = std::dynamic_pointer_cast<const WorkshopDef>(def))
 	{
-		PlaceBuilding(posX, posY, std::make_unique<Workshop>(posX, posY, workshopDef));
+		return PlaceBuilding(posX, posY, std::make_unique<Workshop>(posX, posY, workshopDef));
 	}
 	else if (auto decorationDef = std::dynamic_pointer_cast<const DecorationDef>(def))
 	{
-		PlaceBuilding(posX, posY, std::make_unique<Decoration>(posX, posY, decorationDef));
+		return PlaceBuilding(posX, posY, std::make_unique<Decoration>(posX, posY, decorationDef));
 	}
 	else
 	{
@@ -38,7 +38,7 @@ void GameState::CreateBuilding(int posX, int posY, std::shared_ptr<const Buildin
 	}
 }
 
-void GameState::PlaceBuilding(int posX, int posY,
+Building* GameState::PlaceBuilding(int posX, int posY,
 	std::unique_ptr<Building>&& newBuilding)
 {
 	auto [it, inserted] = buildings.emplace(std::make_pair(posX, posY), std::move(newBuilding));
@@ -52,6 +52,8 @@ void GameState::PlaceBuilding(int posX, int posY,
 	OnPlacingBuilding.Invoke(posX, posY, *building);
 	building->OnPlace(*this);
 	OnPlacedBuilding.Invoke(posX, posY, *building);
+
+	return building.get();
 }
 
 void GameState::DeleteBuilding(int posX, int posY)

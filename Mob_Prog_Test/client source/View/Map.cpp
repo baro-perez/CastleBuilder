@@ -24,11 +24,19 @@ Map::Map(
 				std::placeholders::_1,
 				std::placeholders::_2,
 				std::placeholders::_3));
+
+	onDeletingBuildingSubs =
+		gameState.OnDeletingBuilding.Subscribe(
+			std::bind(&Map::OnBuildingDeleted, this,
+				std::placeholders::_1,
+				std::placeholders::_2,
+				std::placeholders::_3));
 }
 
 Map::~Map()
 {
 	gameState.OnPlacedBuilding.Unsubscribe(onPlacedBuildingSubs);
+	gameState.OnDeletingBuilding.Unsubscribe(onDeletingBuildingSubs);
 }
 
 void Map::DrawBg(Renderer& renderer)
@@ -54,4 +62,13 @@ void Map::OnBuildingPlaced(int x, int y, const Building& building)
 		std::make_pair(x, y),
 		std::make_unique<BuildingView>(
 			building, x, y, *this, renderer, camera, assetsDir));
+}
+
+void Map::OnBuildingDeleted(int x, int y, const Building& building)
+{
+	auto& it = buildingViews.find(std::make_pair(x, y));
+	if (it != buildingViews.end())
+	{
+		buildingViews.erase(it);
+	}
 }

@@ -42,7 +42,9 @@ private:
 	const std::string& assetsDir;
 
 	EventSubscriptionId onPlacedBuildingSubs;
+	EventSubscriptionId onDeletingBuildingSubs;
 	std::map<std::pair<int, int>, std::unique_ptr<BuildingView>> buildingViews;
 
 	void OnBuildingPlaced(int x, int y, const Building& building);
+	void OnBuildingDeleted(int x, int y, const Building& building);
 };

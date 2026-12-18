@@ -54,8 +54,10 @@ void BaseWindow::Build(
 		renderer,
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::LargeSize),
 		name);
+	title->shadow = true;
 	title->offsetBegin = { 8, 4 };
 	title->offsetEnd = { 50, 4 };
+	title->color = HudColors::WindowTitle;
 
 	titlePanel->borderThickness = HudColors::WindowBorderThick;
 	titlePanel->borderColor = HudColors::WindowBorder;
@@ -73,6 +75,6 @@ void BaseWindow::Build(
 
 	containerPanel->offsetBegin = {
 		8, 
-		titlePanel->size.y + titlePanel->borderThickness + titlePanel->offsetBegin.y + 2
+		titlePanel->size.y + titlePanel->borderThickness + titlePanel->offsetBegin.y + 4
 	};
 }

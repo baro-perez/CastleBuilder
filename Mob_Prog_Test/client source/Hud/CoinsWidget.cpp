@@ -35,6 +35,7 @@ void CoinsWidget::Build(UiAssetsManager& assetsManager)
 		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
 		"999");
+	label->shadow = true;
 	label->color = HudColors::HudText;
 	label->hAlign = HAlign::Left;
 	label->vAlign = VAlign::Center;

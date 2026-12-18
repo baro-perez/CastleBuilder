@@ -1,6 +1,7 @@
 #pragma once
 #include "GameInfrastructure/Renderer.h"
 #include "Map.h"
+#include <Hud/Hud.h>
 
 class Building;
 
@@ -18,6 +19,7 @@ public:
 
 	void Draw(Renderer& renderer);
 	inline void SetHighlighted(bool value) { highlighted = value; }
+	inline const Building& GetBuilding() const { return building; }
 
 private:
 	const Building& building;

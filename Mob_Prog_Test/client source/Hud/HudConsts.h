@@ -42,4 +42,7 @@ namespace HudColors
 	const SDL_Color WindowBorder = Utils::Hex2SdlColor("#202010");
 	const SDL_Color WindowFill = Utils::Hex2SdlColor("#F0F0E7");
 	const SDL_Color WindowTitleFill = Utils::Hex2SdlColor("#ffa800");
+	const SDL_Color WindowTitle = Utils::Hex2SdlColor("#F0F0D0");
+
+	const SDL_Color WindowText = Utils::Hex2SdlColor("#202010");
 }

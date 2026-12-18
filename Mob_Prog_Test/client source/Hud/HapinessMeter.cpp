@@ -69,6 +69,7 @@ void HapinessMeter::Build(UiAssetsManager& assetsManager)
 		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
 		"Happiness");
+	label->shadow = true;
 	label->color = HudColors::HudText;
 	label->hAlign = HAlign::Center;
 	label->vAlign = VAlign::Top;

@@ -1,5 +1,8 @@
 #include "ControllerModeSwitch.h"
 
+#include <View/MapSelectController.h>
+#include <View/GhostController.h>
+
 void ControllerModeSwitch::SwitchMode(Mode m)
 {
 	mode = m;

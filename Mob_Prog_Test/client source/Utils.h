@@ -16,4 +16,20 @@ namespace Utils
 	{
 		return (int)std::round(a + (b - a) * t);
 	}
+
+	template<typename... Args>
+	std::string Format(const char* fmt, Args... args)
+	{
+		// Calculate required buffer size (excluding null terminator)
+		int size = std::snprintf(nullptr, 0, fmt, args...);
+		if (size <= 0)
+		{
+			return "";
+		}
+
+		// Allocate string of exact size and write formatted output
+		std::string result(size, '\0');
+		std::snprintf(&result[0], size + 1, fmt, args...);
+		return result;
+	}
 };

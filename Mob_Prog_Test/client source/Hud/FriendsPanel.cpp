@@ -16,6 +16,7 @@ void FriendsPanel::Build()
 		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::MediumSize),
 		"Friends");
+	label->shadow = true;
 	label->color = HudColors::HudText;
 	label->hAlign = HAlign::Left;
 	label->vAlign = VAlign::Top;

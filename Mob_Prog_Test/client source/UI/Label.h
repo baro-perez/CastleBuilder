@@ -9,7 +9,7 @@ class Label : public Widget
 public:
 	SDL_Color color{ 0xFF, 0xFF, 0xFF, 0xFF };
 	SDL_Color shadowColor{ 0x00, 0x00, 0x00, 0xFF };
-	bool shadow = true;
+	bool shadow = false;
 
 	Label(Renderer& renderer, TTF_Font* font, const std::string& text = "");
 	void SetText(const std::string& newText);

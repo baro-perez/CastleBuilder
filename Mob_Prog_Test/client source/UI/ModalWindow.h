@@ -23,6 +23,6 @@ ModalWindow<T>::ModalWindow(Args&&... args)
     expandWidth = true;
     expandHeight = true;
     blocksInput = true;
-    color = { 0, 0, 0, 32 };
+    color = { 0, 0, 0, 64 };
     child = Add<T>(std::forward<Args>(args)...);
 }

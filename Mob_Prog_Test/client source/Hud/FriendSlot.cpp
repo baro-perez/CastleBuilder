@@ -30,12 +30,14 @@ void FriendSlot::Build()
 	nameLabel->color = HudColors::HudText;
 	nameLabel->hAlign = HAlign::Center;
 	nameLabel->vAlign = VAlign::Top;
+	nameLabel->shadow = true;
 	nameLabel->offsetBegin = { 0, FriendSlot::Size + 12 };
 
 	levelLabel = Add<Label>(
 		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize));
 	levelLabel->color = HudColors::HudText;
+	levelLabel->shadow = true;
 	levelLabel->hAlign = HAlign::Center;
 	levelLabel->vAlign = VAlign::Top;
 	levelLabel->offsetBegin = { 0, FontAssets::SmallSize + FriendSlot::Size + 14 };

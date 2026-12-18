@@ -1,13 +1,11 @@
 #pragma once
 
-#include <View/MapSelectController.h>
-#include <View/GhostController.h>
+#include <Core/GameState.h>
+#include "Event.h"
 
 class PersistenceManager
 {
 public:
-	enum Mode { Normal, Ghost, Popup };
-
 	PersistenceManager(GameState& gameState);
 	inline ~PersistenceManager()
 	{
