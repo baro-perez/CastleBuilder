@@ -47,7 +47,7 @@ void UserProfileWidget::Build(UiAssetsManager& assetsManager)
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
 		userProfile.GetName());
 	label->shadow = true;
-	label->color = HudColors::HudText;
+	label->color = UiColors::HudText;
 	label->hAlign = HAlign::Left;
 	label->vAlign = VAlign::Top;
 	label->offsetBegin = { avatarBg->size.x + sep, 0 };
@@ -57,7 +57,7 @@ void UserProfileWidget::Build(UiAssetsManager& assetsManager)
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
 		"Level ");
 	levelLabel->shadow = true;
-	levelLabel->color = HudColors::HudText;
+	levelLabel->color = UiColors::HudText;
 	levelLabel->hAlign = HAlign::Left;
 	levelLabel->vAlign = VAlign::Top;
 	levelLabel->offsetBegin = { avatarBg->size.x + sep, levelLabel->size.y + sep };

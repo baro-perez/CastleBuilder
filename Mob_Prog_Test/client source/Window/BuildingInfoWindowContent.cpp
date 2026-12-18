@@ -7,17 +7,14 @@
 BuildingInfoWindowContent::BuildingInfoWindowContent(
 		const Building& building,
 		GameState& gameState,
-		Renderer& renderer,
 		UiAssetsManager& assetsManager) :
 	building(building),
 	gameState(gameState)
 {
-	Build(renderer, assetsManager);
+	Build(assetsManager);
 }
 
-void BuildingInfoWindowContent::Build(
-	Renderer& renderer,
-	UiAssetsManager& assetsManager)
+void BuildingInfoWindowContent::Build(UiAssetsManager& assetsManager)
 {
 	expandWidth = true;
 	expandHeight = true;
@@ -28,12 +25,12 @@ void BuildingInfoWindowContent::Build(
 	float posY = 0;
 
 	auto* posLabel = Add<Label>(
-		renderer,
+		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
 		Utils::Format("Located at (%d, %d)", building.GetPositionX(), building.GetPositionY())
 	);
 	posLabel->shadow = false;
-	posLabel->color = HudColors::WindowText;
+	posLabel->color = UiColors::WindowText;
 	posLabel->hAlign = HAlign::Center;
 	posLabel->vAlign = VAlign::Top;
 	posLabel->offsetBegin.y = posY;
@@ -41,12 +38,12 @@ void BuildingInfoWindowContent::Build(
 	posY += posLabel->size.y + sep;
 
 	auto* desc = Add<Label>(
-		renderer,
+		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
 		config.description
 	);
 	desc->shadow = false;
-	desc->color = HudColors::WindowText;
+	desc->color = UiColors::WindowText;
 	desc->hAlign = HAlign::Center;
 	desc->vAlign = VAlign::Top;
 	desc->offsetBegin.y = posY;
@@ -69,7 +66,7 @@ void BuildingInfoWindowContent::Build(
 
 	auto* button = Add<Button>();
 	auto* buttonLabel = button->Add<Label>(
-		renderer,
+		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::MediumSize),
 		Utils::Format("Delete", building.GetPositionX(), building.GetPositionY())
 	);

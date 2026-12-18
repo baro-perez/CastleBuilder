@@ -53,7 +53,7 @@ void MapSelectController::OnBuildingClicked()
 		building.GetConfig().name,
 		SDL_FPoint{ 400, 400 }, modal,
 		building, gameState, 
-		renderer, hud.GetAssetsManager());
+		hud.GetAssetsManager());
 
 	auto* window = modal->GetChild();
 	window->size.y = buildingContent->size.y +

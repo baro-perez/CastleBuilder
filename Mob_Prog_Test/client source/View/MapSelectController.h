@@ -13,7 +13,6 @@ class MapSelectController : public IGameController
 public:
 	inline MapSelectController(
 		const Input& input,
-		Renderer& renderer,
 		const Map& map,
 		const Camera& camera,
 		Hud& hud,
@@ -21,7 +20,6 @@ public:
 		ActionList& lateUpdate,
 		ControllerModeSwitch& controllerModeSwitch) :
 		input(input),
-		renderer(renderer),
 		map(map),
 		hud(hud),
 		gameState(gameState),
@@ -49,7 +47,6 @@ private:
 
 	const Map& map;
 	const Camera& camera;
-	Renderer& renderer;
 	Hud& hud;
 	GameState& gameState;
 	BuildingView* hoverBuildingView = nullptr;

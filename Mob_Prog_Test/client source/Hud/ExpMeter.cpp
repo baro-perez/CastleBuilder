@@ -14,8 +14,8 @@ void ExpMeter::Build(UiAssetsManager& assetsManager)
 	progressBar = Add<ProgressBar>();
 	progressBar->hAlign = HAlign::Center;
 	progressBar->vAlign = VAlign::Top;
-	progressBar->fillColor = HudColors::ExpColor;
-	progressBar->backColor = HudColors::ProgressBarBg;
+	progressBar->fillColor = UiColors::ExpColor;
+	progressBar->backColor = UiColors::ProgressBarBg;
 	progressBar->expandWidth = true;
 	progressBar->expandHeight = true;
 }

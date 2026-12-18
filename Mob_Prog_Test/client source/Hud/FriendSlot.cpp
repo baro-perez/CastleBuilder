@@ -27,7 +27,7 @@ void FriendSlot::Build()
 	nameLabel = Add<Label>(
 		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize));
-	nameLabel->color = HudColors::HudText;
+	nameLabel->color = UiColors::HudText;
 	nameLabel->hAlign = HAlign::Center;
 	nameLabel->vAlign = VAlign::Top;
 	nameLabel->shadow = true;
@@ -36,7 +36,7 @@ void FriendSlot::Build()
 	levelLabel = Add<Label>(
 		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize));
-	levelLabel->color = HudColors::HudText;
+	levelLabel->color = UiColors::HudText;
 	levelLabel->shadow = true;
 	levelLabel->hAlign = HAlign::Center;
 	levelLabel->vAlign = VAlign::Top;

@@ -1,6 +1,7 @@
 #include "GameInfrastructure/IGame.h"
 #include <GameInfrastructure/Camera.h>
 #include <View/Map.h>
+#include <Config/Catalog.h>
 #include <Config/MapConfig.h>
 #include <Hud/Hud.h>
 #include <Core/GameState.h>
@@ -29,6 +30,7 @@ private:
 	std::unique_ptr<Hud> hud;
 	ControllerModeSwitch modeSwitch;
 
+	Catalog catalog;
 	UserProfile userProfile;
 	GameState gameState;
 	Camera camera;
@@ -37,4 +39,6 @@ private:
 	std::vector<std::unique_ptr<IGameController>> controllers;
 
 	ActionList lateUpdate;
+
+	void OpenShop();
 };

@@ -12,7 +12,6 @@ public:
 	BuildingInfoWindowContent(
 		const Building& building,
 		GameState& gameState,
-		Renderer& renderer,
 		UiAssetsManager& assetsManager);
 
 	std::function<void()> onClose;
@@ -21,5 +20,5 @@ private:
 	const Building& building;
 	GameState& gameState;
 
-	void Build(Renderer& renderer, UiAssetsManager& assetsManager);
+	void Build(UiAssetsManager& assetsManager);
 };

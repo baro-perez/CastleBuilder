@@ -20,9 +20,9 @@ void BaseWindow::Build(
 	UiAssetsManager& assetsManager,
 	SDL_FPoint s)
 {
-	borderThickness = HudColors::WindowBorderThick;
-	borderColor = HudColors::WindowBorder;
-	color = HudColors::WindowFill;
+	borderThickness = UiColors::WindowBorderThick;
+	borderColor = UiColors::WindowBorder;
+	color = UiColors::WindowFill;
 	hAlign = HAlign::Center;
 	vAlign = VAlign::Center;
 	size = s;
@@ -57,11 +57,11 @@ void BaseWindow::Build(
 	title->shadow = true;
 	title->offsetBegin = { 8, 4 };
 	title->offsetEnd = { 50, 4 };
-	title->color = HudColors::WindowTitle;
+	title->color = UiColors::WindowTitle;
 
-	titlePanel->borderThickness = HudColors::WindowBorderThick;
-	titlePanel->borderColor = HudColors::WindowBorder;
-	titlePanel->color = HudColors::WindowTitleFill;
+	titlePanel->borderThickness = UiColors::WindowBorderThick;
+	titlePanel->borderColor = UiColors::WindowBorder;
+	titlePanel->color = UiColors::WindowTitleFill;
 	titlePanel->hAlign = HAlign::Left;
 	titlePanel->vAlign = VAlign::Top;
 	titlePanel->size = { 

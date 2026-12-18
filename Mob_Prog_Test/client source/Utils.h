@@ -2,6 +2,7 @@
 #include <SDL.h>
 #include <string>
 #include <cmath>
+#include <vector>
 
 namespace Utils
 {
@@ -31,5 +32,12 @@ namespace Utils
 		std::string result(size, '\0');
 		std::snprintf(&result[0], size + 1, fmt, args...);
 		return result;
+	}
+
+
+	template<typename T1, typename T2>
+	void AddRange(std::vector<T1>& dst, const std::vector<T2>& src)
+	{
+		dst.insert(dst.end(), src.begin(), src.end());
 	}
 };

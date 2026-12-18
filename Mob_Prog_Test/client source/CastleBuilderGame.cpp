@@ -6,7 +6,7 @@
 #include <View/GhostController.h>
 #include <UI/ModalWindow.h>
 #include <Window/BaseWindow.h>
-#include <Window/BuildingInfoWindowContent.h>
+#include <Window/ShopWindowContent.h>
 
 CastleBuilderGame::CastleBuilderGame(
 	Renderer& renderer, 
@@ -39,10 +39,9 @@ CastleBuilderGame::CastleBuilderGame(
 	),
 	gameState(mapConfig, userProfile),
 	camera(mapConfig.camera.zoomLevels),
-	persistenceManager(gameState)
+	persistenceManager(gameState),
+	catalog(Catalog::Load(assetsDir + "config/catalog.xml"))
 {
-	auto catalog = Catalog::Load(assetsDir + "config/catalog.xml");
-
 	map = std::make_unique<Map>(renderer, camera, mapConfig, assetsDir, gameState);
 	hud = std::make_unique<Hud>(renderer, assetsDir, userProfile);
 
@@ -56,7 +55,7 @@ CastleBuilderGame::CastleBuilderGame(
 	auto* cameraControllerPtr = cameraController.get();
 
 	auto mapSelectController = std::make_unique<MapSelectController>(
-		input, renderer, *map, camera, *hud, gameState, lateUpdate, modeSwitch);
+		input, *map, camera, *hud, gameState, lateUpdate, modeSwitch);
 	auto* mapSelectControllerPtr = mapSelectController.get();
 	hud->onToggleGrid = [&, mapSelectControllerPtr] { mapSelectControllerPtr->ToggleGrid(); };
 
@@ -69,6 +68,8 @@ CastleBuilderGame::CastleBuilderGame(
 	controllers.push_back(std::move(ghostController));
 
 	persistenceManager.ReloadFromFile();
+
+	hud->onShop = std::bind(&CastleBuilderGame::OpenShop, this);
 
 	modeSwitch.Init(mapSelectControllerPtr, ghostControllerPtr);
 }
@@ -97,4 +98,29 @@ void CastleBuilderGame::Render()
 
 	map->DrawBuildings(renderer);
 	hud->Draw(renderer);
+}
+
+void CastleBuilderGame::OpenShop()
+{
+	ModalWindow<BaseWindow>* modal = nullptr;
+	modeSwitch.SwitchMode(ControllerModeSwitch::Mode::Popup);
+
+	auto* content = hud->AddModal<ShopWindowContent>(
+		"Shop",
+		SDL_FPoint{ 600, 400 }, modal,
+		catalog, gameState, hud->GetAssetsManager());
+
+	auto* window = modal->GetChild();
+
+	window->onClose =
+		[&, modal]
+		{
+			lateUpdate.Add([&, modal] { hud->RemoveModal(modal); });
+			modeSwitch.SwitchMode(ControllerModeSwitch::Mode::Normal);
+		};
+
+	content->onBuyBuilding = [&, modal]
+		{
+			lateUpdate.Add([&, modal] { hud->RemoveModal(modal); });
+		};
 }

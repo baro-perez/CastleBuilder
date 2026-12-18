@@ -25,19 +25,19 @@ bool HapinessMeter::Update(float dTime, const Input& input, bool inputBlocked)
 		// Set hapiness tier
 		if (hapiness >= GameConstants::HappinessThreshold)
 		{
-			progressBar->fillColor = HudColors::HappyColor;
+			progressBar->fillColor = UiColors::HappyColor;
 		}
 		else if (hapiness >= GameConstants::SatisfiedThreshold)
 		{
-			progressBar->fillColor = HudColors::SatisfiedColor;
+			progressBar->fillColor = UiColors::SatisfiedColor;
 		}
 		else if (hapiness >= GameConstants::UnsatisfiedThreshold)
 		{
-			progressBar->fillColor = HudColors::UnsatisfiedColor;
+			progressBar->fillColor = UiColors::UnsatisfiedColor;
 		}
 		else
 		{
-			progressBar->fillColor = HudColors::UnhappyColor;
+			progressBar->fillColor = UiColors::UnhappyColor;
 		}
 	}
 
@@ -58,8 +58,8 @@ void HapinessMeter::Build(UiAssetsManager& assetsManager)
 	progressBar = Add<ProgressBar>();
 	progressBar->hAlign = HAlign::Center;
 	progressBar->vAlign = VAlign::Top;
-	progressBar->fillColor = HudColors::HappyColor;
-	progressBar->backColor = HudColors::ProgressBarBg;
+	progressBar->fillColor = UiColors::HappyColor;
+	progressBar->backColor = UiColors::ProgressBarBg;
 	progressBar->expandWidth = true;
 	progressBar->size = { 0, iconSize - 8 };
 	progressBar->offsetBegin = { iconSize + 4 , 4 };
@@ -70,7 +70,7 @@ void HapinessMeter::Build(UiAssetsManager& assetsManager)
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
 		"Happiness");
 	label->shadow = true;
-	label->color = HudColors::HudText;
+	label->color = UiColors::HudText;
 	label->hAlign = HAlign::Center;
 	label->vAlign = VAlign::Top;
 	label->offsetBegin = {0, iconSize + 4 };

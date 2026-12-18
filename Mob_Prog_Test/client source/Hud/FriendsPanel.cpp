@@ -17,7 +17,7 @@ void FriendsPanel::Build()
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::MediumSize),
 		"Friends");
 	label->shadow = true;
-	label->color = HudColors::HudText;
+	label->color = UiColors::HudText;
 	label->hAlign = HAlign::Left;
 	label->vAlign = VAlign::Top;
 	label->offsetBegin = { 8, 8 };
@@ -81,7 +81,7 @@ void FriendsPanel::BuildFriendSlots()
 		extraRoom = panelWidth - (slotsWidth + (slots - 1) * minSep);
 	}
 
-	scrollPage = slots == 0 ? 0 :
+	scrollPage = slots <= 0 || friends.size() <= 0 ? 0 :
 		std::clamp(scrollPage, 0, (int)std::ceil(friends.size() / (float)slots) - 1);
 
 	// We're going to spread evenly
@@ -124,12 +124,12 @@ const FriendData* FriendsPanel::GetFriend(
 void FriendsPanel::SetFriendSlot(
 	FriendSlot* slot,
 	const FriendData* friendData,
-	int i, float slotsWidth, float sep)
+	int i, float slotWidth, float sep)
 {
-	slot->offsetBegin.x = sep + (sep + slotsWidth) * i;
+	slot->offsetBegin.x = sep + (sep + slotWidth) * i;
 	slot->hAlign = HAlign::Left;
 	slot->vAlign = VAlign::Top;
-	slot->size.x = slotsWidth;
+	slot->size.x = slotWidth;
 	slot->expandHeight = true;
 	slot->Set(friendData);
 	//slot->color = i & 1 ?
@@ -141,7 +141,7 @@ void FriendsPanel::Scroll(bool fwd)
 {
 	auto friends = userProfile.GetFriends();
 
-	scrollPage = slotWidgets.size() == 0 ? 0 :
+	scrollPage = slotWidgets.size() <= 0 || friends.size() <= 0 ? 0 :
 		std::clamp(scrollPage + (fwd ? 1 : -1),
 		0, (int)std::ceil(friends.size() / (float)slotWidgets.size()) - 1);
 

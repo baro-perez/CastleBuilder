@@ -19,12 +19,13 @@ namespace ImgAssets
 namespace FontAssets
 {
 	const std::string Roboto = "Roboto_SemiCondensed-Medium.ttf";
+	const int TinySize = 10;
 	const int SmallSize = 14;
 	const int MediumSize = 18;
 	const int LargeSize = 40;
 }
 
-namespace HudColors
+namespace UiColors
 {
 	const SDL_Color BottomPanelColor = Utils::Hex2SdlColor("#ffa800");
 

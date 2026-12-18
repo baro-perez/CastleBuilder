@@ -12,8 +12,8 @@ BuildingView::BuildingView(
 	const auto& mapConfig = map.GetConfig();
 	texture = renderer.LoadTextureOrPlaceholder(
 		assetsDir + "img/" + buildingConfig.image,
-		mapConfig.grid.tileWidth,
-		mapConfig.grid.tileHeight);
+		(int)mapConfig.grid.tileWidth,
+		(int)mapConfig.grid.tileHeight);
 
 	if (SDL_QueryTexture(texture.get(), nullptr, nullptr, &spriteW, &spriteH) != 0)
 	{
