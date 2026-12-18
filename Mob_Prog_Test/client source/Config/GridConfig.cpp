@@ -47,6 +47,7 @@ GridConfig GridConfig::Load(const pugi::xml_node& node)
 	cfg.fillColor = Utils::Hex2SdlColor(node.attribute("color_fill").as_string());
 	cfg.ghostValidFillColor = Utils::Hex2SdlColor(node.attribute("color_fill_ghost_valid").as_string());
 	cfg.ghostInvalidFillColor = Utils::Hex2SdlColor(node.attribute("color_fill_ghost_invalid").as_string());
+	cfg.selectedBuildingColor = Utils::Hex2SdlColor(node.attribute("color_selected_building").as_string());
 
 	return cfg;
 }

@@ -3,6 +3,7 @@
 #include <GameInfrastructure/Renderer.h>
 #include <GameInfrastructure/Input.h>
 #include <View/Map.h>
+#include <View/Buildingview.h>
 
 class MapSelectController : public IGameController
 {
@@ -31,4 +32,5 @@ private:
 
 	const Map& map;
 	const Camera& camera;
+	BuildingView* hoverBuildingView = nullptr;
 };

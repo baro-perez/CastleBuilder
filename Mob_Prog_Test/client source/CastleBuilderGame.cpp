@@ -61,7 +61,10 @@ CastleBuilderGame::CastleBuilderGame(
 	controllers.push_back(std::move(ghostController));
 
 	gameState.CreateBuilding(0, 0, catalog.GetDecorations()[0]);
-	gameState.CreateBuilding(9, 9, catalog.GetWorkshops()[4]);
+	gameState.CreateBuilding(9, 9, catalog.GetWorkshops()[1]);
+	gameState.CreateBuilding(9, 10, catalog.GetWorkshops()[2]);
+	gameState.CreateBuilding(10, 9, catalog.GetWorkshops()[3]);
+	gameState.CreateBuilding(10, 10, catalog.GetWorkshops()[4]);
 
 	modeSwitch = std::make_unique<ControllerModeSwitch>(
 		mapSelectControllerPtr, ghostControllerPtr);

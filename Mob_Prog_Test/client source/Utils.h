@@ -10,4 +10,9 @@ namespace Utils
 	{
 		return a + (b - a) * t;
 	}
+
+	inline int Lerp(int a, int b, float t)
+	{
+		return a + (b - a) * t;
+	}
 };

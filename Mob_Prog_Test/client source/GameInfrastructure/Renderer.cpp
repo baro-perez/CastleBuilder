@@ -95,11 +95,16 @@ void Renderer::DrawTexture(SDL_Texture* tex, const SDL_FRect& dst)
 }
 
 void Renderer::DrawTexture(SDL_Texture* tex,
-	const SDL_FRect& dst, SDL_Color mod)
+	const SDL_FRect& dst, SDL_Color mod,
+	float modStrength)
 {
 	Uint8 prevR = 0xFF, prevG = 0xFF, prevB = 0xFF, prevA = 0xFF;
 	SDL_GetTextureColorMod(tex, &prevR, &prevG, &prevB);
 	SDL_GetTextureAlphaMod(tex, &prevA);
+
+	mod.r = Utils::Lerp(255, mod.r, modStrength);
+	mod.g = Utils::Lerp(255, mod.g, modStrength);
+	mod.b = Utils::Lerp(255, mod.b, modStrength);
 
 	SDL_SetTextureColorMod(tex, mod.r, mod.g, mod.b);
 	SDL_SetTextureAlphaMod(tex, mod.a);
@@ -115,11 +120,16 @@ void Renderer::DrawTexture(SDL_Texture* tex, const SDL_Rect& dst)
 }
 
 void Renderer::DrawTexture(SDL_Texture* tex,
-	const SDL_Rect& dst, SDL_Color mod)
+	const SDL_Rect& dst, SDL_Color mod,
+	float modStrength)
 {
 	Uint8 prevR = 0xFF, prevG = 0xFF, prevB = 0xFF, prevA = 0xFF;
 	SDL_GetTextureColorMod(tex, &prevR, &prevG, &prevB);
 	SDL_GetTextureAlphaMod(tex, &prevA);
+
+	mod.r = Utils::Lerp(255, mod.r, modStrength);
+	mod.g = Utils::Lerp(255, mod.g, modStrength);
+	mod.b = Utils::Lerp(255, mod.b, modStrength);
 
 	SDL_SetTextureColorMod(tex, mod.r, mod.g, mod.b);
 	SDL_SetTextureAlphaMod(tex, mod.a);

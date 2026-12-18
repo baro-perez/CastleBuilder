@@ -17,12 +17,14 @@ public:
 		const std::string& assetsDir);
 
 	void Draw(Renderer& renderer);
+	inline void SetHighlighted(bool value) { highlighted = value; }
 
 private:
 	const Building& building;
 	const Camera& camera;
 	const Map& map;
-	int postX, posY;
-	int spriteW, spriteH;
 	TexturePtr texture;
+	int postX = -1, posY = -1;
+	int spriteW = 0, spriteH = 0;
+	bool highlighted = false;
 };

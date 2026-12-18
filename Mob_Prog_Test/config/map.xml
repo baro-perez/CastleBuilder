@@ -15,5 +15,6 @@
 		color_fill="#10F0F030"
 		color_fill_ghost_valid="#10F05030"
 		color_fill_ghost_invalid="#F0501030"
+		color_selected_building="#10F0F070"
 		/>
 </map>

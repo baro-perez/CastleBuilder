@@ -9,6 +9,7 @@ struct GridConfig
 	SDL_Color fillColor;
 	SDL_Color ghostValidFillColor;
 	SDL_Color ghostInvalidFillColor;
+	SDL_Color selectedBuildingColor;
 
 	int gridWidth = 0;
 	int gridHeight = 0;

@@ -26,6 +26,11 @@ public:
 
 	inline const MapConfig& GetConfig() const { return mapConfig; }
 	inline const Grid& GetGrid() const { return grid; }
+	inline BuildingView* GetBuildingView(int x, int y) const
+	{
+		auto it = buildingViews.find(std::make_pair(x, y));
+		return it == buildingViews.end() ? nullptr : it->second.get();
+	}
 
 private:
 	MapConfig mapConfig;
