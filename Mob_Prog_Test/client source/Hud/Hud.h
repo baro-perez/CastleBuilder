@@ -23,6 +23,7 @@ public:
 	void Draw(Renderer& renderer);
 
 	inline UiAssetsManager& GetAssetsManager() { return assetsManager; }
+	inline Widget* GetRoot() { return &root; }
 
 private:
 

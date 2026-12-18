@@ -94,7 +94,7 @@ void Hud::BuildBottomPanel()
 	panel->vAlign = VAlign::Bottom;
 	panel->size = { 0, 150 };
 	panel->expandWidth = true;
-	panel->color = Utils::Hex2SdlColor("#ffa800");
+	panel->color = HudColors::BottomPanelColor;
 
 	// Friends panel
 	auto* friendsPanel = panel->Add<FriendsPanel>(userProfile, assetsManager);

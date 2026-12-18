@@ -26,6 +26,8 @@ namespace FontAssets
 
 namespace HudColors
 {
+	const SDL_Color BottomPanelColor = Utils::Hex2SdlColor("#ffa800");
+
 	const SDL_Color HudText = Utils::Hex2SdlColor("#F0F0D0");
 	const SDL_Color ProgressBarBg = Utils::Hex2SdlColor("#ababa9");
 
@@ -35,4 +37,9 @@ namespace HudColors
 	const SDL_Color SatisfiedColor = Utils::Hex2SdlColor("#fde500");
 	const SDL_Color UnsatisfiedColor = Utils::Hex2SdlColor("#fd8b00");
 	const SDL_Color UnhappyColor = Utils::Hex2SdlColor("#fd4c00");
+
+	const float WindowBorderThick = 2;
+	const SDL_Color WindowBorder = Utils::Hex2SdlColor("#202010");
+	const SDL_Color WindowFill = Utils::Hex2SdlColor("#F0F0E7");
+	const SDL_Color WindowTitleFill = Utils::Hex2SdlColor("#ffa800");
 }

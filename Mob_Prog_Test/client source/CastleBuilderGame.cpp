@@ -4,6 +4,8 @@
 #include <View/CameraController.h>
 #include <View/MapSelectController.h>
 #include <View/GhostController.h>
+#include <UI/ModalWindow.h>
+#include <Window/BaseWindow.h>
 
 CastleBuilderGame::CastleBuilderGame(
 	Renderer& renderer, 
@@ -71,6 +73,13 @@ CastleBuilderGame::CastleBuilderGame(
 	gameState.CreateBuilding(9, 10, catalog.GetWorkshops()[2]);
 	gameState.CreateBuilding(10, 9, catalog.GetWorkshops()[3]);
 	gameState.CreateBuilding(10, 10, catalog.GetWorkshops()[4]);
+
+	auto* baseWindow = hud->GetRoot()->Add<ModalWindow<BaseWindow>>(
+		"Test",
+		SDL_FPoint {600, 400},
+		renderer,
+		hud->GetAssetsManager()
+	);
 
 	modeSwitch = std::make_unique<ControllerModeSwitch>(
 		mapSelectControllerPtr, ghostControllerPtr);

@@ -36,6 +36,7 @@ public:
 		children.push_back(std::move(child));
 		return raw;
 	}
+	bool Remove(Widget* widget);
 
 	// Set position according to parent
 	virtual void Layout(const SDL_FRect& parent);

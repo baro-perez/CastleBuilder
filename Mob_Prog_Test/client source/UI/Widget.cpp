@@ -1,6 +1,19 @@
 #include "Widget.h"
 #include <algorithm>
 
+bool Widget::Remove(Widget* widget)
+{
+	for (auto it = children.begin(); it != children.end(); ++it)
+	{
+		if (it->get() == widget)
+		{
+			children.erase(it);
+			return true;
+		}
+	}
+	return false;
+}
+
 void Widget::Layout(const SDL_FRect& parent)
 {
 	const float w = expandWidth ? 
@@ -28,7 +41,7 @@ void Widget::Layout(const SDL_FRect& parent)
 	float y;
 	if (vAlign == VAlign::Center)
 	{
-		y = parent.y + (parent.h - h + offsetEnd.y - offsetBegin.y) * 0.5f;
+		y = parent.y + (parent.h - h + offsetBegin.y - offsetEnd.y) * 0.5f;
 	}
 	else if (vAlign == VAlign::Bottom)
 	{
