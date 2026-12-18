@@ -49,9 +49,9 @@ void FriendsPanel::Build()
 	BuildFriendSlots();
 }
 
-bool FriendsPanel::Update(float dTime, const Input& input)
+bool FriendsPanel::Update(float dTime, const Input& input, bool inputBlocked)
 {
-	bool result = Panel::Update(dTime, input);
+	bool result = Panel::Update(dTime, input, inputBlocked);
 
 	if (lastPanelWidth != panel->rect.w)
 	{
@@ -146,7 +146,7 @@ void FriendsPanel::Scroll(bool fwd)
 
 	for (int i = 0; i < slotWidgets.size(); ++i)
 	{
-		auto friendData = GetFriend(friends, i + scrollPage * slotWidgets.size());
+		auto friendData = GetFriend(friends, i + scrollPage * (int)slotWidgets.size());
 		slotWidgets[i]->Set(friendData);
 	}
 }

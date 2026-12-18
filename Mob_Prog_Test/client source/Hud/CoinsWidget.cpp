@@ -10,9 +10,9 @@ CoinsWidget::CoinsWidget(const UserProfile& userProfile, UiAssetsManager& assets
 	Build(assetsManager);
 }
 
-bool CoinsWidget::Update(float dTime, const Input& input)
+bool CoinsWidget::Update(float dTime, const Input& input, bool inputBlocked)
 {
-	bool result = Panel::Update(dTime, input);
+	bool result = Panel::Update(dTime, input, inputBlocked);
 	if (label)
 	{
 		label->SetText(std::to_string(userProfile.GetCoins()));

@@ -1,7 +1,7 @@
 #pragma once
 #include <UI/Panel.h>
 #include <UI/Label.h>
-#include <UI/Image.h>
+#include <UI/Button.h>
 #include <UI/UiAssetsManager.h>
 #include <Core/FriendData.h>
 
@@ -18,7 +18,7 @@ private:
 	UiAssetsManager& assetsManager;
 	const FriendData* friendData;
 
-	Image* avatar = nullptr;
+	Button* avatar = nullptr;
 	Label* nameLabel = nullptr;
 	Label* levelLabel = nullptr;
 

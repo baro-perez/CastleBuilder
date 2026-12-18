@@ -41,7 +41,7 @@ bool Hud::Update(float dTime, const Input& input, SDL_Point windowSize)
 {
 	root.size = { (float)windowSize.x, (float)windowSize.y };
 	root.Layout(SDL_FRect{ 0, 0, (float)windowSize.x, (float)windowSize.y });
-	return root.Update(dTime, input);
+	return root.Update(dTime, input, false);
 }
 
 void Hud::Draw(Renderer& renderer)

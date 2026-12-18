@@ -14,9 +14,9 @@ UserProfileWidget::UserProfileWidget(
 	Build(assetsManager);
 }
 
-bool UserProfileWidget::Update(float dTime, const Input& input)
+bool UserProfileWidget::Update(float dTime, const Input& input, bool inputBlocked)
 {
-	bool result = Panel::Update(dTime, input);
+	bool result = Panel::Update(dTime, input, inputBlocked);
 	if (levelLabel)
 	{
 		levelLabel->SetText("Level " + std::to_string(userProfile.GetLevel()));

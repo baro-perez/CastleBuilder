@@ -1,5 +1,6 @@
 #include "FriendSlot.h"
 #include "HudConsts.h"
+#include <UI/Button.h>
 
 FriendSlot::FriendSlot(UiAssetsManager& assetsManager) :
 	assetsManager(assetsManager)
@@ -14,11 +15,10 @@ void FriendSlot::Build()
 	avatarBg->vAlign = VAlign::Top;
 	avatarBg->color = { 0, 0, 0, 0 };
 	avatarBg->borderThickness = 1.0f;
-	const float avatarSizeFactor = 0.33f;
 	avatarBg->offsetBegin = { 0, 8 };
 	avatarBg->size = { FriendSlot::Size, FriendSlot::Size };
 
-	avatar = avatarBg->Add<Image>();
+	avatar = avatarBg->Add<Button>();
 	avatar->hAlign = HAlign::Center;
 	avatar->vAlign = VAlign::Top;
 	avatar->expandHeight = true;

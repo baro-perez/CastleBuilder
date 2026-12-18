@@ -14,9 +14,9 @@ HapinessMeter::HapinessMeter(const UserProfile& userProfile,
 	Build(assetsManager);
 }
 
-bool HapinessMeter::Update(float dTime, const Input& input)
+bool HapinessMeter::Update(float dTime, const Input& input, bool inputBlocked)
 {
-	bool result = Panel::Update(dTime, input);
+	bool result = Panel::Update(dTime, input, inputBlocked);
 	if (progressBar)
 	{
 		int hapiness = userProfile.GetHappiness();

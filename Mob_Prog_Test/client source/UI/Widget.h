@@ -41,7 +41,7 @@ public:
 	virtual void Layout(const SDL_FRect& parent);
 
 	// Returns true when the Widget blocks the mouse input
-	virtual bool Update(float dTime, const Input& input);
+	virtual bool Update(float dTime, const Input& input, bool inputBlocked);
 
 	virtual void Draw(Renderer& renderer);
 

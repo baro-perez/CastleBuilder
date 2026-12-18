@@ -8,7 +8,7 @@ class ExpMeter : public Panel
 {
 public:
 	ExpMeter(const UserProfile& userProfile, UiAssetsManager& assetsManager);
-	bool Update(float dTime, const Input& input) override;
+	bool Update(float dTime, const Input& input, bool inputBlocked) override;
 
 private:
 	const UserProfile& userProfile;

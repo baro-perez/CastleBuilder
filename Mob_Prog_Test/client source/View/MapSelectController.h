@@ -18,6 +18,7 @@ public:
 	{}
 
 	virtual void DrawImpl(Renderer& renderer) override;
+	virtual void SetEnabled(bool enabled) override;
 
 protected:
 	virtual void UpdateImpl(float dTime, bool inputBlockedByUI) override;

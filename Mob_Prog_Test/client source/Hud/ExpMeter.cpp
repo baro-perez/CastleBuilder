@@ -20,9 +20,9 @@ void ExpMeter::Build(UiAssetsManager& assetsManager)
 	progressBar->expandHeight = true;
 }
 
-bool ExpMeter::Update(float dTime, const Input& input)
+bool ExpMeter::Update(float dTime, const Input& input, bool inputBlocked)
 {
-	bool result = Panel::Update(dTime, input);
+	bool result = Panel::Update(dTime, input, inputBlocked);
 	if (progressBar)
 	{
 		int exp = userProfile.GetExp();

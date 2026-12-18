@@ -47,19 +47,18 @@ void Widget::Layout(const SDL_FRect& parent)
 	}
 }
 
-bool Widget::Update(float dTime, const Input& input)
+bool Widget::Update(float dTime, const Input& input, bool inputBlocked)
 {
 	if (!visible)
 	{
 		return false;
 	}
 
-	bool over = false;
 	for (auto& child : children)
 	{
-		over |= child->Update(dTime, input);
+		inputBlocked |= child->Update(dTime, input, inputBlocked);
 	}
-	return over || (blocksInput && Contains(input.MousePos()));
+	return inputBlocked || (blocksInput && Contains(input.MousePos()));
 }
 
 void Widget::Draw(Renderer& renderer)

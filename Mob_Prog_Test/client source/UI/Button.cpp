@@ -1,6 +1,6 @@
 #include "Button.h"
 
-bool Button::Update(float dTime, const Input& input)
+bool Button::Update(float dTime, const Input& input, bool inputBlocked)
 {
 	if (!visible)
 	{
@@ -8,15 +8,15 @@ bool Button::Update(float dTime, const Input& input)
 	}
 
 	// Update children first
-	bool childrenBlocked = false;
 	for (auto& child : children)
 	{
-		childrenBlocked |= child->Update(dTime, input);
+		inputBlocked |= child->Update(dTime, input, inputBlocked);
 	}
 
-	if (childrenBlocked)
+	if (inputBlocked)
 	{
-		// If a child blocked input, don't run hover/press logic
+		hovered = false;
+		pressed = false;
 		return true;
 	}
 

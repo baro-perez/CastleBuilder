@@ -45,3 +45,13 @@ void MapSelectController::DrawImpl(Renderer& renderer)
 	grid.Draw(renderer, camera, showGridLines, hasGridHover, gridHoverX, gridHoverY,
 		mapConfig.grid.fillColor, mapConfig.grid.linesColor);
 }
+
+void MapSelectController::SetEnabled(bool e)
+{
+	IGameController::SetEnabled(e);
+	if (!e && hoverBuildingView)
+	{
+		hoverBuildingView->SetHighlighted(false);
+		hoverBuildingView = false;
+	}
+}

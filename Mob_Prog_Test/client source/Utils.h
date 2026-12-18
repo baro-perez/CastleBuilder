@@ -1,6 +1,7 @@
 #pragma once
 #include <SDL.h>
 #include <string>
+#include <cmath>
 
 namespace Utils
 {
@@ -13,6 +14,6 @@ namespace Utils
 
 	inline int Lerp(int a, int b, float t)
 	{
-		return a + (b - a) * t;
+		return (int)std::round(a + (b - a) * t);
 	}
 };
