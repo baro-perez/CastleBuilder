@@ -28,6 +28,7 @@ private:
 
 	std::unique_ptr<Map> map;
 	std::unique_ptr<Hud> hud;
+	GhostController* ghostControllerPtr;
 	ControllerModeSwitch modeSwitch;
 
 	Catalog catalog;

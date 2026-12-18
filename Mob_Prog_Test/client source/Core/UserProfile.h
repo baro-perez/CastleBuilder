@@ -27,6 +27,18 @@ public:
 	void GainExp(int exp);
 	void GainHappiness(int happiness);
 
+	inline void SetState(
+		int coins,
+		int happiness,
+		int exp,
+		int level)
+	{
+		this->coins = coins;
+		this->happiness = happiness;
+		this->exp = exp;
+		this->level = level;
+	}
+
 private:
 	std::string name;
 	std::string avatar;

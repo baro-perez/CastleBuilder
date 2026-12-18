@@ -6,7 +6,7 @@ Map::Map(
 	Renderer& renderer,
 	const Camera& camera,
 	const MapConfig& cfg,
-	const std::string& assetsDir,
+	std::string assetsDir,
 	GameState& gameState) :
 	mapConfig(cfg), 
 	grid(cfg), 
@@ -66,7 +66,7 @@ void Map::OnBuildingPlaced(int x, int y, const Building& building)
 
 void Map::OnBuildingDeleted(int x, int y, const Building& building)
 {
-	auto& it = buildingViews.find(std::make_pair(x, y));
+	auto it = buildingViews.find(std::make_pair(x, y));
 	if (it != buildingViews.end())
 	{
 		buildingViews.erase(it);

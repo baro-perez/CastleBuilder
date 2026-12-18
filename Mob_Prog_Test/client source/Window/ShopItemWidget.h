@@ -1,4 +1,5 @@
 #pragma once
+#include <functional>
 #include <UI/Panel.h>
 #include <UI/Label.h>
 #include <UI/Button.h>
@@ -10,7 +11,9 @@ typedef std::shared_ptr<const BuildingDef> BuildingDefPtr;
 class ShopItemWidget : public Panel
 {
 public:
-	ShopItemWidget(UiAssetsManager& assetsManager);
+	ShopItemWidget(
+	const std::function<void(BuildingDefPtr)>& onBuy,
+		UiAssetsManager& assetsManager);
 
 	void Set(BuildingDefPtr data);
 
@@ -26,5 +29,5 @@ private:
 	Label* priceLabel = nullptr;
 	Label* minLevelLabel = nullptr;
 	
-	void Build();
+	void Build(const std::function<void(BuildingDefPtr)>& onBuy);
 };

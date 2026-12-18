@@ -6,6 +6,11 @@
 
 void MapSelectController::UpdateImpl(float dTime, bool inputBlockedByUi)
 {
+	if (inputBlockedByUi)
+	{
+		return;
+	}
+
 	// Grid overlay
 	if (input.KeyPressed(SDL_SCANCODE_G))
 	{

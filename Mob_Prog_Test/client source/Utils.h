@@ -3,6 +3,7 @@
 #include <string>
 #include <cmath>
 #include <vector>
+#include <pugixml.hpp>
 
 namespace Utils
 {
@@ -39,5 +40,17 @@ namespace Utils
 	void AddRange(std::vector<T1>& dst, const std::vector<T2>& src)
 	{
 		dst.insert(dst.end(), src.begin(), src.end());
+	}
+
+	inline pugi::xml_node EnsureChild(pugi::xml_node parent, const char* name)
+	{
+		pugi::xml_node child = parent.child(name);
+		return child ? child : parent.append_child(name);
+	}
+
+	inline pugi::xml_attribute EnsureAttribute(pugi::xml_node node, const char* name)
+	{
+		pugi::xml_attribute attribute = node.attribute(name);
+		return attribute ? attribute : node.append_attribute(name);
 	}
 };

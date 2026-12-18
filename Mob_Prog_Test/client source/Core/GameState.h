@@ -18,8 +18,12 @@ class GameState
 
 		void Update(float dTime);
 
-		Building* CreateBuilding(int posX, int posY, std::shared_ptr<const BuildingDef> config);
+		Building* CreateBuilding(int posX, int posY,
+			std::shared_ptr<const BuildingDef> config,
+			bool silenced = false);
 		void DeleteBuilding(int posX, int posY);
+
+		bool CanPlaceAtLocation(int posX, int posY);
 
 		Event<int, int, const Building&> OnPlacingBuilding;
 		Event<int, int, const Building&> OnPlacedBuilding;
@@ -29,7 +33,10 @@ class GameState
 	private:
 		void ThrowIfNotEmptyOrOob(int posX, int posY);
 		bool InBounds(int posX, int posY);
-		Building* PlaceBuilding(int posX, int posY, std::unique_ptr<Building>&& newBuilding);
+		Building* PlaceBuilding(
+			int posX, int posY, 
+			std::unique_ptr<Building>&& newBuilding,
+			bool silenced = false);
 
 		const MapConfig& config;
 		UserProfile& userProfile;

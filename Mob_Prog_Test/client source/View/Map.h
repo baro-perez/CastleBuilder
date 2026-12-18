@@ -18,7 +18,7 @@ public:
 		Renderer& renderer, 
 		const Camera& camera,
 		const MapConfig& cfg,
-		const std::string& assetsDir,
+		std::string assetsDir,
 		GameState& gameState);
 	~Map();
 	void DrawBg(Renderer& renderer);
@@ -39,7 +39,7 @@ private:
 	Grid grid;
 	GameState& gameState;
 	Renderer& renderer;
-	const std::string& assetsDir;
+	std::string assetsDir;
 
 	EventSubscriptionId onPlacedBuildingSubs;
 	EventSubscriptionId onDeletingBuildingSubs;

@@ -39,8 +39,8 @@ CastleBuilderGame::CastleBuilderGame(
 	),
 	gameState(mapConfig, userProfile),
 	camera(mapConfig.camera.zoomLevels),
-	persistenceManager(gameState),
-	catalog(Catalog::Load(assetsDir + "config/catalog.xml"))
+	catalog(Catalog::Load(assetsDir + "config/catalog.xml")),
+	persistenceManager(gameState, catalog, "save.xml")
 {
 	map = std::make_unique<Map>(renderer, camera, mapConfig, assetsDir, gameState);
 	hud = std::make_unique<Hud>(renderer, assetsDir, userProfile);
@@ -52,7 +52,6 @@ CastleBuilderGame::CastleBuilderGame(
 
 	auto cameraController = std::make_unique<CameraController>(
 		renderer, input, camera, mapConfig);
-	auto* cameraControllerPtr = cameraController.get();
 
 	auto mapSelectController = std::make_unique<MapSelectController>(
 		input, *map, camera, *hud, gameState, lateUpdate, modeSwitch);
@@ -61,7 +60,7 @@ CastleBuilderGame::CastleBuilderGame(
 
 	auto ghostController = std::make_unique<GhostController>(
 		input, camera, map->GetGrid(), mapConfig);
-	auto* ghostControllerPtr = ghostController.get();
+	ghostControllerPtr = ghostController.get();
 
 	controllers.push_back(std::move(cameraController));
 	controllers.push_back(std::move(mapSelectController));
@@ -108,6 +107,7 @@ void CastleBuilderGame::OpenShop()
 	auto* content = hud->AddModal<ShopWindowContent>(
 		"Shop",
 		SDL_FPoint{ 600, 400 }, modal,
+		// ShopWindowContent constructor args
 		catalog, gameState, hud->GetAssetsManager());
 
 	auto* window = modal->GetChild();
@@ -119,8 +119,21 @@ void CastleBuilderGame::OpenShop()
 			modeSwitch.SwitchMode(ControllerModeSwitch::Mode::Normal);
 		};
 
-	content->onBuyBuilding = [&, modal]
+	content->onBuy = [&, modal](BuildingDefPtr buildingDef)
 		{
 			lateUpdate.Add([&, modal] { hud->RemoveModal(modal); });
+			modeSwitch.SwitchMode(ControllerModeSwitch::Mode::Ghost);
+			ghostControllerPtr->StartGhost(
+				renderer.LoadTextureOrPlaceholder(
+					assetsDir + "img/" + buildingDef->image,
+					(int)mapConfig.grid.tileWidth,
+					(int)mapConfig.grid.tileWidth),
+				[&, buildingDef] (int x, int y)
+				{
+					gameState.CreateBuilding(x, y, buildingDef);
+					modeSwitch.SwitchMode(ControllerModeSwitch::Mode::Normal);
+				},
+				[&] (int x, int y) { return gameState.CanPlaceAtLocation(x, y); }
+			);
 		};
 }

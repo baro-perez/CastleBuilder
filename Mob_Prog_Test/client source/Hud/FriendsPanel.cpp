@@ -88,14 +88,14 @@ void FriendsPanel::BuildFriendSlots()
 	float sep = (panelWidth - slotsWidth) / (slots + 1);
 
 	// Remove excess slots
-	if (slotWidgets.size() > slots)
+	int i;
+	for (i = slots; i < slotWidgets.size(); ++i)
 	{
-		slotWidgets.erase(slotWidgets.begin() + slots, slotWidgets.end());
+		SetFriendSlot(slotWidgets[i], nullptr, i, slotWidth, sep);
 	}
 
 	// Set existing slots
-	int i;
-	for (i = 0; i < slotWidgets.size(); ++i)
+	for (i = 0; i < slots && i < slotWidgets.size(); ++i)
 	{
 		auto friendData = GetFriend(friends, i + scrollPage * slots);
 		SetFriendSlot(slotWidgets[i], friendData, i, slotWidth, sep);

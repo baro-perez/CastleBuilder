@@ -24,19 +24,6 @@ void BuildingInfoWindowContent::Build(UiAssetsManager& assetsManager)
 	const float sep = 4;
 	float posY = 0;
 
-	auto* posLabel = Add<Label>(
-		assetsManager.GetRenderer(),
-		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
-		Utils::Format("Located at (%d, %d)", building.GetPositionX(), building.GetPositionY())
-	);
-	posLabel->shadow = false;
-	posLabel->color = UiColors::WindowText;
-	posLabel->hAlign = HAlign::Center;
-	posLabel->vAlign = VAlign::Top;
-	posLabel->offsetBegin.y = posY;
-
-	posY += posLabel->size.y + sep;
-
 	auto* desc = Add<Label>(
 		assetsManager.GetRenderer(),
 		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
@@ -49,6 +36,19 @@ void BuildingInfoWindowContent::Build(UiAssetsManager& assetsManager)
 	desc->offsetBegin.y = posY;
 
 	posY += desc->size.y + sep;
+
+	auto* posLabel = Add<Label>(
+		assetsManager.GetRenderer(),
+		assetsManager.LoadFont(FontAssets::Roboto, FontAssets::SmallSize),
+		Utils::Format("Located at (%d, %d)", building.GetPositionX(), building.GetPositionY())
+	);
+	posLabel->shadow = false;
+	posLabel->color = UiColors::WindowText;
+	posLabel->hAlign = HAlign::Center;
+	posLabel->vAlign = VAlign::Top;
+	posLabel->offsetBegin.y = posY;
+
+	posY += posLabel->size.y + sep;
 
 	auto* img = Add<Image>();
 	img->texture = assetsManager.LoadTexture(config.image);

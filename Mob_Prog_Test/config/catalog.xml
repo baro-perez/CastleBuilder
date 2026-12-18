@@ -9,7 +9,7 @@
 	<workshop id="wrk_property" name="Property" img="workshop/property.png" description="Everyone's dream" exp="250" cost="50" min_level="0" coin_gen="1"/>
 	<workshop id="wrk_temple" name="Temple" img="workshop/Temple-icon.png" description="(Nondenominational)" exp="40" cost="200" min_level="2" coin_gen="10"/>
 	<workshop id="wrk_museum" name="Museum" img="workshop/museum.png" description="Get cultured!" exp="500" cost="400" min_level="3" coin_gen="30"/>
-	<workshop id="wrk_government" name="Govermemt" img="workshop/government.png" description="One to rule them all" exp="1000" cost="1000" min_level="4" coin_gen="50"/>
+	<workshop id="wrk_government" name="Govermemt" img="workshop/government.png" description="One to rule them all" exp="900" cost="1000" min_level="4" coin_gen="50"/>
 	
 	<decoration id="dec_bridge2" name="Bridge 2" img="decoration/bridge.png" description="Not the golden one" exp="250" cost="200" min_level="0" happiness="10"/>
 	<decoration id="dec_hangar2" name="Hangar 2" img="decoration/hangar.png" description="Don't leave me hanging" exp="30" cost="500" min_level="3" happiness="20"/>
@@ -17,7 +17,7 @@
 	<workshop id="wrk_property2" name="Property 2" img="workshop/property.png" description="Everyone's dream" exp="250" cost="50" min_level="0" coin_gen="1"/>
 	<workshop id="wrk_temple2" name="Temple 2" img="workshop/Temple-icon.png" description="(Nondenominational)" exp="40" cost="200" min_level="2" coin_gen="10"/>
 	<workshop id="wrk_museum2" name="Museum 2" img="workshop/museum.png" description="Get cultured!" exp="500" cost="400" min_level="3" coin_gen="30"/>
-	<workshop id="wrk_government2" name="Govermemt 2" img="workshop/government.png" description="One to rule them all" exp="1000" cost="1000" min_level="4" coin_gen="50"/>
+	<workshop id="wrk_government2" name="Govermemt 2" img="workshop/government.png" description="One to rule them all" exp="900" cost="1000" min_level="4" coin_gen="50"/>
 	
 	<decoration id="dec_bridge3" name="Bridge 3" img="decoration/bridge.png" description="Not the golden one" exp="250" cost="200" min_level="0" happiness="10"/>
 	<decoration id="dec_hangar3" name="Hangar 3" img="decoration/hangar.png" description="Don't leave me hanging" exp="30" cost="500" min_level="3" happiness="20"/>
@@ -25,7 +25,7 @@
 	<workshop id="wrk_property3" name="Property 3" img="workshop/property.png" description="Everyone's dream" exp="250" cost="50" min_level="0" coin_gen="1"/>
 	<workshop id="wrk_temple3" name="Temple 3" img="workshop/Temple-icon.png" description="(Nondenominational)" exp="40" cost="200" min_level="2" coin_gen="10"/>
 	<workshop id="wrk_museum3" name="Museum 3" img="workshop/museum.png" description="Get cultured!" exp="500" cost="400" min_level="3" coin_gen="30"/>
-	<workshop id="wrk_government3" name="Govermemt 3" img="workshop/government.png" description="One to rule them all" exp="1000" cost="1000" min_level="4" coin_gen="50"/>
+	<workshop id="wrk_government3" name="Govermemt 3" img="workshop/government.png" description="One to rule them all" exp="900" cost="1000" min_level="4" coin_gen="50"/>
 	
 	<decoration id="dec_bridge4" name="Bridge 4" img="decoration/bridge.png" description="Not the golden one" exp="250" cost="200" min_level="0" happiness="10"/>
 	<decoration id="dec_hangar4" name="Hangar 4" img="decoration/hangar.png" description="Don't leave me hanging" exp="30" cost="500" min_level="3" happiness="20"/>
@@ -33,5 +33,5 @@
 	<workshop id="wrk_property4" name="Property 4" img="workshop/property.png" description="Everyone's dream" exp="250" cost="50" min_level="0" coin_gen="1"/>
 	<workshop id="wrk_temple4" name="Temple 4" img="workshop/Temple-icon.png" description="(Nondenominational)" exp="40" cost="200" min_level="2" coin_gen="10"/>
 	<workshop id="wrk_museum4" name="Museum 4" img="workshop/museum.png" description="Get cultured!" exp="500" cost="400" min_level="3" coin_gen="30"/>
-	<workshop id="wrk_government4" name="Govermemt 4" img="workshop/government.png" description="One to rule them all" exp="1000" cost="1000" min_level="4" coin_gen="50"/>
+	<workshop id="wrk_government4" name="Govermemt 4" img="workshop/government.png" description="One to rule them all" exp="900" cost="1000" min_level="4" coin_gen="50"/>
 </catalog>

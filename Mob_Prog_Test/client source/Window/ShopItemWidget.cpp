@@ -1,14 +1,17 @@
 #include "ShopItemWidget.h"
+#include <memory>
 #include <Ui/Image.h>
 #include <Hud/HudConsts.h>
 
-ShopItemWidget::ShopItemWidget(UiAssetsManager& assetsManager) :
+ShopItemWidget::ShopItemWidget(
+	const std::function<void(BuildingDefPtr)>& onBuy,
+	UiAssetsManager& assetsManager) :
 	assetsManager(assetsManager)
 {
-	Build();
+	Build(onBuy);
 }
 
-void ShopItemWidget::Build()
+void ShopItemWidget::Build(const std::function<void(BuildingDefPtr)>& onBuy)
 {
 	const int sep = 4;
 	borderThickness = 1.0f;
@@ -44,6 +47,8 @@ void ShopItemWidget::Build()
 	image->vAlign = VAlign::Top;
 	image->offsetBegin.y = posY;
 	image->size = { 92, 92 };
+	image->onClick = [&, onBuy] { onBuy(buildingDef); };
+
 	posY += image->size.y + sep;
 
 	auto* coinPanel = Add<Panel>();

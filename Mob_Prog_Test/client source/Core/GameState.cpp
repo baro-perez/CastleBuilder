@@ -21,10 +21,18 @@ void GameState::Update(float dTime)
 	}
 }
 
-Building* GameState::CreateBuilding(int posX, int posY, std::shared_ptr<const BuildingDef> def)
+Building* GameState::CreateBuilding(
+	int posX, int posY,
+	std::shared_ptr<const BuildingDef> def,
+	bool silenced)
 {
 	ThrowIfNotEmptyOrOob(posX, posY);
-	if (auto workshopDef = std::dynamic_pointer_cast<const WorkshopDef>(def))
+
+	if (def == nullptr)
+	{
+		throw std::runtime_error("Trying to build from nullptr");
+	}
+	else if (auto workshopDef = std::dynamic_pointer_cast<const WorkshopDef>(def))
 	{
 		return PlaceBuilding(posX, posY, std::make_unique<Workshop>(posX, posY, workshopDef));
 	}
@@ -39,7 +47,8 @@ Building* GameState::CreateBuilding(int posX, int posY, std::shared_ptr<const Bu
 }
 
 Building* GameState::PlaceBuilding(int posX, int posY,
-	std::unique_ptr<Building>&& newBuilding)
+	std::unique_ptr<Building>&& newBuilding,
+	bool silenced)
 {
 	auto [it, inserted] = buildings.emplace(std::make_pair(posX, posY), std::move(newBuilding));
 	if (!inserted)
@@ -50,7 +59,11 @@ Building* GameState::PlaceBuilding(int posX, int posY,
 	auto& building = it->second;
 
 	OnPlacingBuilding.Invoke(posX, posY, *building);
-	building->OnPlace(*this);
+	// if silenced, don't run gameplay (for reloads)
+	if (!silenced)
+	{
+		building->OnPlace(*this);
+	}
 	OnPlacedBuilding.Invoke(posX, posY, *building);
 
 	return building.get();
@@ -69,6 +82,12 @@ void GameState::DeleteBuilding(int posX, int posY)
 	building->OnDelete(*this);
 	buildings.erase(it);
 	OnDeletedBuilding.Invoke(posX, posY);
+}
+
+bool GameState::CanPlaceAtLocation(int posX, int posY)
+{
+	return InBounds(posX, posY) &&
+		buildings.find(std::make_pair(posX, posY)) == buildings.end();
 }
 
 void GameState::ThrowIfNotEmptyOrOob(int posX, int posY)

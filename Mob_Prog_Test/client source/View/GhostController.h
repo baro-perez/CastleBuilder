@@ -30,7 +30,7 @@ public:
 
 	Uint8 ghostAlpha = 192;
 
-	inline void SetGhost(
+	inline void StartGhost(
 		TexturePtr&& sprite,
 		std::function<void(int, int)> onCommit = nullptr,
 		std::function<bool(int, int)> validate = nullptr)

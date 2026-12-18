@@ -1,5 +1,6 @@
 #pragma once
 #include "ShopItemWidget.h"
+#include <functional>
 #include <vector>
 #include <UI/Panel.h>
 #include <UI/UiAssetsManager.h>
@@ -16,7 +17,7 @@ public:
 
 	bool Update(float dTime, const Input& input, bool inputBlocked) override;
 
-	std::function<void()> onBuyBuilding;
+	std::function<void(BuildingDefPtr)> onBuy;
 
 private:
 	const Catalog& catalog;

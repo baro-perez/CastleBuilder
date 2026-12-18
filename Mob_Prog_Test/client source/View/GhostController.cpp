@@ -10,6 +10,7 @@ void GhostController::UpdateImpl(float dTime, bool inputBlockedByUi)
 	if (inputBlockedByUi)
 	{
 		ghostState = GhostState::NoHover;
+		return;
 	}
 
 	SDL_FPoint worldPos = camera.ScreenToWorld(input.MousePos());

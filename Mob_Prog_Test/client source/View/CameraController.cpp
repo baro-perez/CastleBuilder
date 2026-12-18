@@ -12,7 +12,7 @@ CameraController::CameraController(
 	camera.SetWorldSize((float)cfg.width, (float)cfg.height);
 
 	auto viewSize = renderer.OutputSize();
-	camera.SetViewSize((int)viewSize.x, (int)viewSize.y);
+	camera.SetViewSize((float)viewSize.x, (float)viewSize.y);
 	camera.SetZoomIndex(cfg.camera.initialZoomLevel);
 
 	// Center camera

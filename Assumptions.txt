@@ -1,3 +1,4 @@
 - The shop items don't show the properties of the object (extension to support this is feasible but time was limited)
 - Buildings do generate happiness, gold and exp, but you can buy items for free. Items also don't check for gold or level constrains (extension to support this is feasible but time was limited)
 - However, buildings do generate gold, exp and happiness
+- profile data is saved too, but only when a building is added or removed. We could routinely save it every few seconds (extension to support this is feasible but time was limited)

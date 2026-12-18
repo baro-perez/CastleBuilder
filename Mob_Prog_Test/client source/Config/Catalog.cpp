@@ -41,3 +41,24 @@ Catalog Catalog::Load(const pugi::xml_node& node)
 
 	return catalog;
 }
+
+std::shared_ptr<const BuildingDef> Catalog::FindDef(std::string id) const
+{
+	for (const auto& def : workshops)
+	{
+		if (def->id == id)
+		{
+			return def;
+		}
+	}
+
+	for (const auto& def : decorations)
+	{
+		if (def->id == id)
+		{
+			return def;
+		}
+	}
+
+	return nullptr;
+}
